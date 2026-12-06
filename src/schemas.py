@@ -85,6 +85,8 @@ class EdgeSpec(BaseModel):
     source: str
     target: str
     waypoints: list[tuple[float, float]] = Field(default_factory=list)
+    waypoints_px: list[tuple[float, float]] = Field(default_factory=list)
+    label_bbox: BBox | None = None
     line_style: Literal["process", "instrument"] = "process"
     has_arrow: bool = True
 
@@ -115,6 +117,8 @@ class GraphSpec(BaseModel):
     image_width: int = 1400
     image_height: int = 920
     image_path: str = ""
+    title_bbox: BBox | None = None
+    legend_bbox: BBox | None = None
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 

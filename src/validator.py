@@ -15,14 +15,75 @@ from src.graph_builder import compute_graph_hash, graph_to_networkx
 from src.schemas import GraphSpec, TaskItem, ValidationIssue, ValidationReport
 
 
+def _segment_intersects_bbox(
+    p1: tuple[float, float], p2: tuple[float, float], box: Any
+) -> bool:
+    """Return True if line segment p1->p2 intersects axis-aligned BBox (Liang-Barsky)."""
+    x1, y1 = p1
+    x2, y2 = p2
+    dx = x2 - x1
+    dy = y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in (
+        (-dx, x1 - box.x1),
+        (dx, box.x2 - x1),
+        (-dy, y1 - box.y1),
+        (dy, box.y2 - y1),
+    ):
+        if abs(p) < 1e-9:
+            if q < 0:
+                return False
+        else:
+            t = q / p
+            if p < 0:
+                if t > t1:
+                    return False
+                if t > t0:
+                    t0 = t
+            else:
+                if t < t0:
+                    return False
+                if t < t1:
+                    t1 = t
+    return t0 <= t1
+
+
+def _trim_segment_stub(
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    node_id: str,
+    edge_source: str,
+    edge_target: str,
+    stub_px: float = 28.0,
+) -> tuple[tuple[float, float], tuple[float, float]] | None:
+    """Trim the short connection stub at node_id's endpoint before testing pipe intersection."""
+    x1, y1 = p1
+    x2, y2 = p2
+    length = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+    if length <= 1e-6:
+        return None
+    ux, uy = (x2 - x1) / length, (y2 - y1) / length
+    start_trim = stub_px if edge_source == node_id else 0.0
+    end_trim = stub_px if edge_target == node_id else 0.0
+    if start_trim + end_trim >= length:
+        return None
+    return (
+        (x1 + ux * start_trim, y1 + uy * start_trim),
+        (x2 - ux * end_trim, y2 - uy * end_trim),
+    )
+
+
 def check_bbox_collisions(
     graph: GraphSpec,
     max_overlap_iou: float = 0.0,
     min_clearance_px: float = 0.0,
 ) -> list[ValidationIssue]:
-    """Verify zero label-to-label and label-to-other-symbol collisions & in-bounds boxes."""
+    """Verify zero label-to-label, label-to-symbol, and label-to-pipe collisions & in-bounds boxes."""
     issues: list[ValidationIssue] = []
     nodes = graph.nodes
+
+    # Collect all labelled text items: (id, owner_node_id_or_None, bbox)
+    all_labels: list[tuple[str, str | None, Any]] = []
 
     for node in nodes:
         if node.label_bbox is None or node.symbol_bbox is None:
@@ -35,8 +96,18 @@ def check_bbox_collisions(
                 )
             )
             continue
+        all_labels.append((node.id, node.id, node.label_bbox))
 
-        lb = node.label_bbox
+    if graph.title_bbox is not None:
+        all_labels.append(("TITLE", None, graph.title_bbox))
+    if graph.legend_bbox is not None:
+        all_labels.append(("LEGEND", None, graph.legend_bbox))
+    for edge in graph.edges:
+        if edge.line_style == "process" and edge.label_bbox is not None:
+            all_labels.append((f"PIPE:{edge.pipe_id}", None, edge.label_bbox))
+
+    # 1. In-bounds check for all labels
+    for lbl_id, _, lb in all_labels:
         if (
             lb.x1 < 0
             or lb.y1 < 0
@@ -48,48 +119,72 @@ def check_bbox_collisions(
                     item_id=graph.diagram_id,
                     gate="bbox_collision",
                     severity="error",
-                    message=f"Label bbox for {node.id} extends outside image bounds.",
-                    details={"node_id": node.id, "bbox": lb.model_dump()},
+                    message=f"Label bbox for {lbl_id} extends outside image bounds.",
+                    details={"label_id": lbl_id, "bbox": lb.model_dump()},
                 )
             )
 
-    for i in range(len(nodes)):
-        ni = nodes[i]
-        if ni.label_bbox is None:
-            continue
-        for j in range(i + 1, len(nodes)):
-            nj = nodes[j]
-            if nj.label_bbox is None:
-                continue
-            iou = ni.label_bbox.iou(nj.label_bbox)
-            if iou > max_overlap_iou or ni.label_bbox.intersects(
-                nj.label_bbox, margin=min_clearance_px
-            ):
+    # 2. Pairwise label-vs-label collisions (nodes, pipe tags, title, legend)
+    for i in range(len(all_labels)):
+        id_i, _, lb_i = all_labels[i]
+        for j in range(i + 1, len(all_labels)):
+            id_j, _, lb_j = all_labels[j]
+            iou = lb_i.iou(lb_j)
+            if iou > max_overlap_iou or lb_i.intersects(lb_j, margin=min_clearance_px):
                 issues.append(
                     ValidationIssue(
                         item_id=graph.diagram_id,
                         gate="bbox_collision",
                         severity="error",
-                        message=f"Label collision between {ni.id} and {nj.id} (IoU={iou:.3f}).",
-                        details={"node_a": ni.id, "node_b": nj.id, "iou": round(iou, 4)},
+                        message=f"Label collision between {id_i} and {id_j} (IoU={iou:.3f}).",
+                        details={"label_a": id_i, "label_b": id_j, "iou": round(iou, 4)},
                     )
                 )
 
-        # Check label against every OTHER node's symbol bbox
-        for j, nj in enumerate(nodes):
-            if i == j or nj.symbol_bbox is None:
+    # 3. Label-vs-symbol collisions (excluding a node's own symbol)
+    for lbl_id, owner_id, lb in all_labels:
+        for node in nodes:
+            if node.id == owner_id or node.symbol_bbox is None:
                 continue
-            iou = ni.label_bbox.iou(nj.symbol_bbox)
+            iou = lb.iou(node.symbol_bbox)
             if iou > max_overlap_iou:
                 issues.append(
                     ValidationIssue(
                         item_id=graph.diagram_id,
                         gate="bbox_collision",
                         severity="error",
-                        message=f"Label {ni.id} overlaps symbol {nj.id} (IoU={iou:.3f}).",
-                        details={"label_node": ni.id, "symbol_node": nj.id, "iou": round(iou, 4)},
+                        message=f"Label {lbl_id} overlaps symbol {node.id} (IoU={iou:.3f}).",
+                        details={"label_id": lbl_id, "symbol_node": node.id, "iou": round(iou, 4)},
                     )
                 )
+
+    # 4. Node label-vs-process-pipe segment intersections (excluding own node's connection stub)
+    process_edges = [e for e in graph.edges if e.line_style == "process" and len(e.waypoints_px) >= 2]
+    for node in nodes:
+        if node.label_bbox is None:
+            continue
+        lb = node.label_bbox
+        for edge in process_edges:
+            pts = edge.waypoints_px
+            for seg_idx in range(len(pts) - 1):
+                p1, p2 = pts[seg_idx], pts[seg_idx + 1]
+                # Only trim stub on the first/last segment where the edge attaches to node
+                src_match = edge.source if seg_idx == 0 else ""
+                dst_match = edge.target if seg_idx == len(pts) - 2 else ""
+                trimmed = _trim_segment_stub(p1, p2, node.id, src_match, dst_match)
+                if trimmed is None:
+                    continue
+                if _segment_intersects_bbox(trimmed[0], trimmed[1], lb):
+                    issues.append(
+                        ValidationIssue(
+                            item_id=graph.diagram_id,
+                            gate="bbox_collision",
+                            severity="error",
+                            message=f"Node label {node.id} intersects process pipe {edge.pipe_id}.",
+                            details={"node_id": node.id, "pipe_id": edge.pipe_id},
+                        )
+                    )
+                    break
 
     return issues
 
