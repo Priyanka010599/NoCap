@@ -355,13 +355,15 @@ def build_pid_graph(
         edge_idx += 1
         edges.append(edge)
 
-    # 3. Create explicit non-connecting pipe crossings (BRIDGE JUMPS)
-    # A vertical crossover pipe leaves a node on row_a, travels horizontally to the midpoint
-    # between col c and c+1, goes vertically across at least one intermediate horizontal pipe
-    # (without connecting!), and enters a node on row_b.
+    # 3. Create explicit non-connecting pipe crossings (BRIDGE JUMPS) using offset-lane routing
+    # No segment is collinear with or overlaps any existing horizontal or vertical process pipe.
+    upward_tj_cells = {(r_bot, c) for (_, _), (r_bot, c) in tjunction_pairs}
+    crossover_endpoints: set[str] = set()
+    lane_offset = 0.62
+
     crossing_idx = 1
     used_crossing_cols: set[int] = set()
-    candidate_cross_cols = list(range(0, cols - 2))
+    candidate_cross_cols = list(range(0, cols - 1))
     rng.shuffle(candidate_cross_cols)
 
     for c in candidate_cross_cols:
@@ -372,95 +374,62 @@ def build_pid_graph(
 
         x_mid = round((_grid_xy(0, c, rows)[0] + _grid_xy(0, c + 1, rows)[0]) / 2.0, 3)
 
-        if rows >= 3:
-            # Route from (r_a, c) -> (x_mid, y_a) -> (x_mid, y_b) -> (r_b, c+1)
-            # crossing row r_mid horizontally between c and c+1!
-            r_a = 0
-            r_b = rows - 1
-            if rows >= 4 and rng.random() < 0.5:
-                r_a = rng.choice([0, 1])
-                r_b = r_a + 2
-            src = grid_nodes[(r_a, c)]
-            dst = grid_nodes[(r_b, c + 1)]
-            # Keep DAG property (strictly increasing col from c to c+1)
-            pipe_id = next_tag("L", "pipe")
-            waypoints = [
-                (src.x, src.y),
-                (x_mid, src.y),
-                (x_mid, dst.y),
-                (dst.x, dst.y),
-            ]
-            edge = EdgeSpec(
-                id=f"E-{edge_idx:03d}",
-                pipe_id=pipe_id,
-                source=src.id,
-                target=dst.id,
-                waypoints=waypoints,
-                line_style="process",
-                has_arrow=True,
-            )
-            edge_idx += 1
-            edges.append(edge)
+        # Pick r_a < r_b where neither endpoint has an upward T-junction vertical branch
+        r_a = 0
+        candidate_rb = [r for r in range(rows - 1, r_a, -1) if (r, c + 1) not in upward_tj_cells]
+        if not candidate_rb or (r_a, c) in upward_tj_cells:
+            continue
+        r_b = candidate_rb[0]
+        if rows >= 4 and len(candidate_rb) >= 2 and rng.random() < 0.4:
+            r_b = candidate_rb[1]
 
-            # Record every intermediate horizontal pipe crossed at x_mid
-            for r_mid in range(min(r_a, r_b) + 1, max(r_a, r_b)):
-                h_edge = horiz_edge_lookup[(r_mid, c)]
-                _, y_mid = _grid_xy(r_mid, c, rows)
-                crossings.append(
-                    CrossingSpec(
-                        id=f"X-{crossing_idx:02d}",
-                        horizontal_edge_id=h_edge.id,
-                        vertical_edge_id=edge.id,
-                        x=x_mid,
-                        y=y_mid,
-                        is_connected=False,
-                    )
-                )
-                crossing_idx += 1
-            used_crossing_cols.add(c)
-        else:
-            # rows == 2: Route from (0, c) down across row 1's horizontal pipe (c -> c+1)
-            # to a lower bypass lane, then right and up into (1, c+2)
-            if c + 2 >= cols:
-                continue
-            src = grid_nodes[(0, c)]
-            dst = grid_nodes[(1, c + 2)]
-            y_row1 = _grid_xy(1, c, rows)[1]
-            y_bypass = round(y_row1 - 1.05, 3)
-            x_up = round((_grid_xy(1, c + 1, rows)[0] + dst.x) / 2.0, 3)
-            pipe_id = next_tag("L", "pipe")
-            waypoints = [
-                (src.x, src.y),
-                (x_mid, src.y),
-                (x_mid, y_bypass),
-                (x_up, y_bypass),
-                (x_up, dst.y),
-                (dst.x, dst.y),
-            ]
-            edge = EdgeSpec(
-                id=f"E-{edge_idx:03d}",
-                pipe_id=pipe_id,
-                source=src.id,
-                target=dst.id,
-                waypoints=waypoints,
-                line_style="process",
-                has_arrow=True,
-            )
-            edge_idx += 1
-            edges.append(edge)
-            h_edge = horiz_edge_lookup[(1, c)]
+        src = grid_nodes[(r_a, c)]
+        dst = grid_nodes[(r_b, c + 1)]
+        if src.id in crossover_endpoints or dst.id in crossover_endpoints:
+            continue
+
+        y_a_lane = round(src.y + lane_offset, 3)
+        y_b_lane = round(dst.y + lane_offset, 3)
+        pipe_id = next_tag("L", "pipe")
+        waypoints = [
+            (src.x, src.y),
+            (src.x, y_a_lane),
+            (x_mid, y_a_lane),
+            (x_mid, y_b_lane),
+            (dst.x, y_b_lane),
+            (dst.x, dst.y),
+        ]
+        edge = EdgeSpec(
+            id=f"E-{edge_idx:03d}",
+            pipe_id=pipe_id,
+            source=src.id,
+            target=dst.id,
+            waypoints=waypoints,
+            line_style="process",
+            has_arrow=True,
+        )
+        edge_idx += 1
+        edges.append(edge)
+        crossover_endpoints.add(src.id)
+        crossover_endpoints.add(dst.id)
+
+        # The vertical leg from y_a_lane down to y_b_lane crosses row r_a's horizontal pipe
+        # and every intermediate row r_mid's horizontal pipe at x_mid without connecting.
+        for r_cross in range(r_a, r_b):
+            h_edge = horiz_edge_lookup[(r_cross, c)]
+            _, y_cross = _grid_xy(r_cross, c, rows)
             crossings.append(
                 CrossingSpec(
                     id=f"X-{crossing_idx:02d}",
                     horizontal_edge_id=h_edge.id,
                     vertical_edge_id=edge.id,
                     x=x_mid,
-                    y=y_row1,
+                    y=y_cross,
                     is_connected=False,
                 )
             )
             crossing_idx += 1
-            used_crossing_cols.add(c)
+        used_crossing_cols.add(c)
 
     # 4. Attach sensors above selected non-junction interior/equipment nodes (seeded count variation)
     sensor_hosts = [
@@ -468,6 +437,7 @@ def build_pid_graph(
         for n in nodes
         if n.kind in ("pump", "heat_exchanger", "tank", "valve")
         and n.col < cols - 1
+        and n.id not in crossover_endpoints
     ]
     rng.shuffle(sensor_hosts)
     min_sensors = max(1, target_sensors - 1)

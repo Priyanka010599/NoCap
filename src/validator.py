@@ -189,8 +189,61 @@ def check_bbox_collisions(
     return issues
 
 
+def _segments_collinear_overlap(
+    a1: tuple[float, float],
+    a2: tuple[float, float],
+    b1: tuple[float, float],
+    b2: tuple[float, float],
+    eps: float = 1e-2,
+) -> bool:
+    """Return True if two orthogonal segments are collinear and overlap with positive length."""
+    a_vert = abs(a1[0] - a2[0]) < eps
+    b_vert = abs(b1[0] - b2[0]) < eps
+    a_horiz = abs(a1[1] - a2[1]) < eps
+    b_horiz = abs(b1[1] - b2[1]) < eps
+
+    if a_vert and b_vert and abs(a1[0] - b1[0]) < eps:
+        lo = max(min(a1[1], a2[1]), min(b1[1], b2[1]))
+        hi = min(max(a1[1], a2[1]), max(b1[1], b2[1]))
+        return (hi - lo) > eps
+    if a_horiz and b_horiz and abs(a1[1] - b1[1]) < eps:
+        lo = max(min(a1[0], a2[0]), min(b1[0], b2[0]))
+        hi = min(max(a1[0], a2[0]), max(b1[0], b2[0]))
+        return (hi - lo) > eps
+    return False
+
+
+def check_no_overlapping_process_pipes(graph: GraphSpec) -> list[ValidationIssue]:
+    """Verify no two distinct process-pipe segments are collinear and overlapping."""
+    issues: list[ValidationIssue] = []
+    segs: list[tuple[str, tuple[float, float], tuple[float, float]]] = []
+    for edge in graph.edges:
+        if edge.line_style != "process" or len(edge.waypoints) < 2:
+            continue
+        for i in range(len(edge.waypoints) - 1):
+            segs.append((edge.pipe_id, edge.waypoints[i], edge.waypoints[i + 1]))
+
+    for i in range(len(segs)):
+        pid_a, a1, a2 = segs[i]
+        for j in range(i + 1, len(segs)):
+            pid_b, b1, b2 = segs[j]
+            if pid_a == pid_b:
+                continue
+            if _segments_collinear_overlap(a1, a2, b1, b2):
+                issues.append(
+                    ValidationIssue(
+                        item_id=graph.diagram_id,
+                        gate="graph_connectivity",
+                        severity="error",
+                        message=f"Collinear overlapping process pipes: {pid_a} and {pid_b}.",
+                        details={"pipe_a": pid_a, "pipe_b": pid_b},
+                    )
+                )
+    return issues
+
+
 def check_graph_connectivity(graph: GraphSpec) -> list[ValidationIssue]:
-    """Verify valid node IDs, DAG acyclicity, and non-empty source/sink topology."""
+    """Verify valid node IDs, DAG acyclicity, non-empty source/sink topology, and non-overlapping pipes."""
     issues: list[ValidationIssue] = []
     node_ids = {n.id for n in graph.nodes}
 
@@ -228,6 +281,7 @@ def check_graph_connectivity(graph: GraphSpec) -> list[ValidationIssue]:
             )
         )
 
+    issues.extend(check_no_overlapping_process_pipes(graph))
     return issues
 
 

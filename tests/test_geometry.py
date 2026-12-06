@@ -119,6 +119,23 @@ def test_zero_bbox_collisions_and_valid_connectivity(
     assert len(graph.crossings) >= 1, "Expected at least one non-connecting bridge crossing."
     assert any(n.kind == "tjunction" for n in graph.nodes), "Expected at least one T-junction."
 
+    # Verify every process edge with a segment >= 0.65 units carries an arrow on a non-overlapped segment
+    import math
+    for edge in graph.edges:
+        if edge.line_style != "process" or len(edge.waypoints) < 2:
+            continue
+        seg_lens = [
+            math.hypot(edge.waypoints[i + 1][0] - edge.waypoints[i][0],
+                       edge.waypoints[i + 1][1] - edge.waypoints[i][1])
+            for i in range(len(edge.waypoints) - 1)
+        ]
+        if max(seg_lens) >= 0.65:
+            assert edge.has_arrow is True
+            arrow_idx = 2 if len(edge.waypoints) > 2 else 0
+            assert seg_lens[arrow_idx] >= 0.65, (
+                f"Edge {edge.pipe_id} arrow segment {arrow_idx} too short ({seg_lens[arrow_idx]:.2f})"
+            )
+
 
 def test_config_component_targets_honored_over_50_seeds() -> None:
     """For every complexity level over 50 seeds, num_pumps and num_heat_exchangers meet config."""

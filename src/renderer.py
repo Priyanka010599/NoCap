@@ -403,6 +403,7 @@ def render_pid_diagram(
 
         pts = edge.waypoints
         edge_hops = hops_by_edge.get(edge.id, [])
+        arrow_seg_idx = 2 if len(pts) > 2 else 0
         for idx in range(len(pts) - 1):
             p1, p2 = pts[idx], pts[idx + 1]
             is_vert = abs(p1[0] - p2[0]) < 1e-3
@@ -421,7 +422,7 @@ def render_pid_diagram(
                 seg_hops,
                 color="#1f2937",
                 linewidth=2.3,
-                has_arrow=(edge.has_arrow and idx == 0),
+                has_arrow=(edge.has_arrow and idx == arrow_seg_idx),
             )
 
         # Draw pipe tag on longest horizontal or vertical segment
@@ -435,15 +436,15 @@ def render_pid_diagram(
                 else:
                     # Shift slightly if a crossing sits near midpoint
                     if any(math.hypot(mx - cx, my - cy) < 0.35 for cx, cy in crossing_points):
-                        lx, ly = mx - 0.52, my + 0.22
+                        lx, ly = mx - 0.56, my + 0.22
                     else:
                         lx, ly = mx, my + 0.22
             else:
-                # Multi-segment crossover pipe: label near upper/vertical leg
-                lx = pts[1][0] + 0.36
-                ly = (pts[1][1] + pts[2][1]) / 2.0
-                if any(math.hypot(lx - cx, ly - cy) < 0.35 for cx, cy in crossing_points):
-                    ly += 0.38
+                # Multi-segment crossover pipe: label beside vertical leg (pts[2] -> pts[3])
+                lx = pts[2][0] + 0.36
+                ly = (pts[2][1] + pts[3][1]) / 2.0
+                if any(math.hypot(lx - cx, ly - cy) < 0.45 for cx, cy in crossing_points):
+                    ly += 0.42
             ptxt = ax.text(
                 lx,
                 ly,
