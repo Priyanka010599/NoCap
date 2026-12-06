@@ -136,12 +136,34 @@ class MockVLMClient(BaseVLMClient):
         return "UNKNOWN"
 
 
+_SECRET_ENV_VARS = ("GEMINI_API_KEY", "OPENAI_API_KEY", "OPENROUTER_API_KEY")
+
+
+def redact_secrets(text: str | None) -> str | None:
+    """Strip API keys, Bearer tokens, and ?key= query values from error strings."""
+    if text is None:
+        return None
+    out = re.sub(r"(?i)([?&]key=)[^&\s'\"]+", r"\1[REDACTED]", text)
+    out = re.sub(r"(?i)(Bearer\s+)[^\s'\",]+", r"\1[REDACTED]", out)
+    for var in _SECRET_ENV_VARS:
+        val = os.getenv(var, "").strip()
+        if val and len(val) >= 6:
+            out = out.replace(val, "[REDACTED]")
+    return out
+
+
 class GeminiVLMClient(BaseVLMClient):
     """Live Google Gemini API client via REST (httpx)."""
 
-    def __init__(self, model_cfg: dict[str, Any], timeout: float = 45.0) -> None:
+    def __init__(
+        self,
+        model_cfg: dict[str, Any],
+        timeout: float = 45.0,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
         super().__init__(model_cfg, timeout=timeout)
         self.api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        self.transport = transport
 
     def predict(
         self, image_path: str, prompt: str, task: TaskItem | None = None
@@ -154,8 +176,12 @@ class GeminiVLMClient(BaseVLMClient):
         b64_img = base64.b64encode(Path(image_path).read_bytes()).decode("ascii")
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model_id}:generateContent?key={self.api_key}"
+            f"{self.model_id}:generateContent"
         )
+        headers = {
+            "x-goog-api-key": self.api_key,
+            "Content-Type": "application/json",
+        }
         payload = {
             "contents": [
                 {
@@ -169,8 +195,8 @@ class GeminiVLMClient(BaseVLMClient):
         }
         t0 = time.perf_counter()
         try:
-            with httpx.Client(timeout=self.timeout) as client:
-                resp = client.post(url, json=payload)
+            with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
+                resp = client.post(url, headers=headers, json=payload)
                 resp.raise_for_status()
                 data = resp.json()
             latency = (time.perf_counter() - t0) * 1000.0
@@ -189,14 +215,22 @@ class GeminiVLMClient(BaseVLMClient):
             )
         except Exception as exc:
             latency = (time.perf_counter() - t0) * 1000.0
-            return ModelResponse(text="", latency_ms=round(latency, 1), error=str(exc))
+            return ModelResponse(
+                text="", latency_ms=round(latency, 1), error=redact_secrets(str(exc))
+            )
 
 
 class OpenAICompatibleVLMClient(BaseVLMClient):
     """Live OpenAI / OpenRouter vision-language client via httpx."""
 
-    def __init__(self, model_cfg: dict[str, Any], timeout: float = 45.0) -> None:
+    def __init__(
+        self,
+        model_cfg: dict[str, Any],
+        timeout: float = 45.0,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
         super().__init__(model_cfg, timeout=timeout)
+        self.transport = transport
         if self.provider == "openrouter":
             self.api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
             self.endpoint = "https://openrouter.ai/api/v1/chat/completions"
@@ -239,7 +273,7 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
         }
         t0 = time.perf_counter()
         try:
-            with httpx.Client(timeout=self.timeout) as client:
+            with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
                 resp = client.post(self.endpoint, headers=headers, json=payload)
                 resp.raise_for_status()
                 data = resp.json()
@@ -254,7 +288,9 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
             )
         except Exception as exc:
             latency = (time.perf_counter() - t0) * 1000.0
-            return ModelResponse(text="", latency_ms=round(latency, 1), error=str(exc))
+            return ModelResponse(
+                text="", latency_ms=round(latency, 1), error=redact_secrets(str(exc))
+            )
 
 
 def build_vlm_client(

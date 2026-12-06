@@ -140,3 +140,43 @@ def test_analyzer_insights_are_data_driven_and_mock_banner_present(tmp_path) -> 
     assert MOCK_BANNER_TEXT in html_a
     assert MOCK_BANNER_TEXT not in md_b
     assert MOCK_BANNER_TEXT not in html_b
+
+
+def test_gemini_client_uses_header_and_redacts_secret_on_429(tmp_path, monkeypatch) -> None:
+    """Gemini key is sent only in x-goog-api-key header and never leaks into saved error."""
+    import httpx
+    from PIL import Image
+    from src.model_clients import GeminiVLMClient, redact_secrets
+
+    secret = "AIzaSySUPER_SECRET_TEST_KEY_999"
+    monkeypatch.setenv("GEMINI_API_KEY", secret)
+
+    img_path = tmp_path / "tiny.png"
+    Image.new("RGB", (16, 16), color=(255, 255, 255)).save(img_path)
+
+    captured = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["url"] = str(request.url)
+        captured["header_key"] = request.headers.get("x-goog-api-key")
+        return httpx.Response(429, text=f"Quota exceeded for key={secret}")
+
+    client = GeminiVLMClient(
+        {"id": "gemini-2.5-flash", "provider": "gemini"},
+        transport=httpx.MockTransport(handler),
+    )
+    resp = client.predict(str(img_path), "Test prompt")
+
+    assert captured["header_key"] == secret
+    assert "key=" not in captured["url"]
+    assert secret not in captured["url"]
+    assert resp.error is not None
+    assert secret not in resp.error
+    assert "429" in resp.error
+
+    # Verify redaction helper strips ?key=, Bearer, and env values
+    leaked = f"Error at https://api.example.com?key={secret} with Bearer tok_abc123"
+    cleaned = redact_secrets(leaked)
+    assert cleaned is not None
+    assert secret not in cleaned
+    assert "tok_abc123" not in cleaned

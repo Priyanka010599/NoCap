@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from src.model_clients import BaseVLMClient, build_vlm_client
+from src.model_clients import BaseVLMClient, build_vlm_client, redact_secrets
 from src.schemas import AnswerType, EvalResult, TaskItem
 
 EVAL_PROMPT_TEMPLATE = (
@@ -173,7 +173,7 @@ def evaluate_tasks(
                     latency_ms=resp.latency_ms,
                     prompt_tokens=resp.prompt_tokens,
                     completion_tokens=resp.completion_tokens,
-                    error=resp.error,
+                    error=redact_secrets(resp.error),
                 )
             )
 
