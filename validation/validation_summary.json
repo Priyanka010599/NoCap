@@ -1,0 +1,32 @@
+{
+  "total_diagrams": 9,
+  "total_tasks": 40,
+  "passed_diagrams": 9,
+  "passed_tasks": 40,
+  "rejected_tasks": 0,
+  "blind_text_accuracy": 0.275,
+  "passed": true,
+  "gate_summary": {
+    "schema_integrity": {
+      "passed": 40,
+      "failed": 0
+    },
+    "graph_connectivity": {
+      "passed": 9,
+      "failed": 0
+    },
+    "bbox_collision": {
+      "passed": 9,
+      "failed": 0
+    },
+    "image_legibility": {
+      "passed": 9,
+      "failed": 0
+    },
+    "blind_text_filter": {
+      "passed": 40,
+      "failed": 0
+    }
+  },
+  "issues": []
+}

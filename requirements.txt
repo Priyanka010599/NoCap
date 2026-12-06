@@ -1,0 +1,9 @@
+pillow==11.1.0
+matplotlib==3.10.0
+networkx==3.4.2
+numpy==2.2.2
+pydantic==2.10.6
+pyyaml==6.0.2
+httpx==0.28.1
+python-dotenv==1.0.1
+pytest==8.3.4

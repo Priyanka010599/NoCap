@@ -1,0 +1,7865 @@
+[
+  {
+    "diagram_id": "pid_simple_clean_01",
+    "seed": 139,
+    "complexity": "simple",
+    "perturbation": "clean",
+    "rows": 2,
+    "cols": 4,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 308.5,
+          "x2": 359.25,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 415.64,
+          "x2": 346.43,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 323.86,
+          "x2": 617.19,
+          "y2": 385.27
+        },
+        "label_bbox": {
+          "x1": 528.18,
+          "y1": 398.24,
+          "x2": 640.68,
+          "y2": 413.24
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 838.28,
+          "y1": 342.28,
+          "x2": 862.85,
+          "y2": 366.85
+        },
+        "label_bbox": {
+          "x1": 831.82,
+          "y1": 379.82,
+          "x2": 869.32,
+          "y2": 394.82
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 308.5,
+          "x2": 1157.64,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 415.64,
+          "x2": 1144.82,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 554.16,
+          "x2": 359.25,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 661.31,
+          "x2": 346.43,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 569.52,
+          "x2": 617.19,
+          "y2": 630.93
+        },
+        "label_bbox": {
+          "x1": 518.81,
+          "y1": 643.9,
+          "x2": 650.06,
+          "y2": 658.9
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 838.28,
+          "y1": 587.94,
+          "x2": 862.85,
+          "y2": 612.51
+        },
+        "label_bbox": {
+          "x1": 831.82,
+          "y1": 625.48,
+          "x2": 869.32,
+          "y2": 640.48
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 554.16,
+          "x2": 1157.64,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 661.31,
+          "x2": 1144.82,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "6.9 bar",
+        "attached_to": "TK-101",
+        "symbol_bbox": {
+          "x1": 285.55,
+          "y1": 227.64,
+          "x2": 351.06,
+          "y2": 293.15
+        },
+        "label_bbox": {
+          "x1": 253.61,
+          "y1": 204.26,
+          "x2": 382.99,
+          "y2": 218.26
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "52 C",
+        "attached_to": "V-102",
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 473.3,
+          "x2": 617.19,
+          "y2": 538.81
+        },
+        "label_bbox": {
+          "x1": 532.68,
+          "y1": 449.92,
+          "x2": 636.18,
+          "y2": 463.92
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "V-101",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "V-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "J-01",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "TK-102",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "V-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "J-02",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "TK-101",
+        "target": "J-02",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            2.7,
+            4.0
+          ],
+          [
+            2.7,
+            0.55
+          ],
+          [
+            5.3,
+            0.55
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "I-009",
+        "source": "TK-101",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            1.4,
+            4.28
+          ],
+          [
+            1.4,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "I-010",
+        "source": "V-102",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            4.0,
+            1.8800000000000001
+          ],
+          [
+            4.0,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-004",
+        "vertical_edge_id": "E-008",
+        "x": 2.7,
+        "y": 1.6,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_simple_clean_01.png",
+    "metadata": {
+      "num_tanks": 4,
+      "num_pumps": 0,
+      "num_valves": 2,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 2,
+      "num_tjunctions": 2,
+      "num_crossings": 1
+    }
+  },
+  {
+    "diagram_id": "pid_simple_mild_scan_01",
+    "seed": 236,
+    "complexity": "simple",
+    "perturbation": "mild_scan",
+    "rows": 2,
+    "cols": 4,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 308.5,
+          "x2": 359.25,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 415.64,
+          "x2": 346.43,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 323.86,
+          "x2": 617.19,
+          "y2": 385.27
+        },
+        "label_bbox": {
+          "x1": 528.18,
+          "y1": 398.24,
+          "x2": 640.68,
+          "y2": 413.24
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 838.28,
+          "y1": 342.28,
+          "x2": 862.85,
+          "y2": 366.85
+        },
+        "label_bbox": {
+          "x1": 831.82,
+          "y1": 379.82,
+          "x2": 869.32,
+          "y2": 394.82
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 308.5,
+          "x2": 1157.64,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 415.64,
+          "x2": 1144.82,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 554.16,
+          "x2": 359.25,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 661.31,
+          "x2": 346.43,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 569.52,
+          "x2": 617.19,
+          "y2": 630.93
+        },
+        "label_bbox": {
+          "x1": 518.81,
+          "y1": 643.9,
+          "x2": 650.06,
+          "y2": 658.9
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 838.28,
+          "y1": 587.94,
+          "x2": 862.85,
+          "y2": 612.51
+        },
+        "label_bbox": {
+          "x1": 831.82,
+          "y1": 625.48,
+          "x2": 869.32,
+          "y2": 640.48
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 554.16,
+          "x2": 1157.64,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 661.31,
+          "x2": 1144.82,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "5.0 bar",
+        "attached_to": "TK-101",
+        "symbol_bbox": {
+          "x1": 285.55,
+          "y1": 227.64,
+          "x2": 351.06,
+          "y2": 293.15
+        },
+        "label_bbox": {
+          "x1": 253.61,
+          "y1": 204.26,
+          "x2": 382.99,
+          "y2": 218.26
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "62 C",
+        "attached_to": "V-101",
+        "symbol_bbox": {
+          "x1": 551.68,
+          "y1": 227.64,
+          "x2": 617.19,
+          "y2": 293.15
+        },
+        "label_bbox": {
+          "x1": 532.68,
+          "y1": 204.26,
+          "x2": 636.18,
+          "y2": 218.26
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "V-101",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "V-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "J-01",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "TK-102",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "V-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "J-02",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "TK-101",
+        "target": "J-02",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            2.7,
+            4.0
+          ],
+          [
+            2.7,
+            0.55
+          ],
+          [
+            5.3,
+            0.55
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "I-009",
+        "source": "TK-101",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            1.4,
+            4.28
+          ],
+          [
+            1.4,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "I-010",
+        "source": "V-101",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            4.0,
+            4.28
+          ],
+          [
+            4.0,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-004",
+        "vertical_edge_id": "E-008",
+        "x": 2.7,
+        "y": 1.6,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_simple_mild_scan_01.png",
+    "metadata": {
+      "num_tanks": 4,
+      "num_pumps": 0,
+      "num_valves": 2,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 2,
+      "num_tjunctions": 2,
+      "num_crossings": 1
+    }
+  },
+  {
+    "diagram_id": "pid_simple_heavy_scan_01",
+    "seed": 333,
+    "complexity": "simple",
+    "perturbation": "heavy_scan",
+    "rows": 2,
+    "cols": 4,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 308.5,
+          "x2": 359.25,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 415.64,
+          "x2": 346.43,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 572.15,
+          "y1": 342.28,
+          "x2": 596.72,
+          "y2": 366.85
+        },
+        "label_bbox": {
+          "x1": 565.68,
+          "y1": 379.82,
+          "x2": 603.18,
+          "y2": 394.82
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "closed",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 817.81,
+          "y1": 323.86,
+          "x2": 883.32,
+          "y2": 385.27
+        },
+        "label_bbox": {
+          "x1": 784.94,
+          "y1": 398.24,
+          "x2": 916.19,
+          "y2": 413.24
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 308.5,
+          "x2": 1157.64,
+          "y2": 400.63
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 415.64,
+          "x2": 1144.82,
+          "y2": 430.64
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 277.36,
+          "y1": 554.16,
+          "x2": 359.25,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 290.18,
+          "y1": 661.31,
+          "x2": 346.43,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 572.15,
+          "y1": 587.94,
+          "x2": 596.72,
+          "y2": 612.51
+        },
+        "label_bbox": {
+          "x1": 565.68,
+          "y1": 625.48,
+          "x2": 603.18,
+          "y2": 640.48
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 817.81,
+          "y1": 569.52,
+          "x2": 883.32,
+          "y2": 630.93
+        },
+        "label_bbox": {
+          "x1": 794.32,
+          "y1": 643.9,
+          "x2": 906.82,
+          "y2": 658.9
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1075.75,
+          "y1": 554.16,
+          "x2": 1157.64,
+          "y2": 646.29
+        },
+        "label_bbox": {
+          "x1": 1088.57,
+          "y1": 661.31,
+          "x2": 1144.82,
+          "y2": 676.31
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "4.2 bar",
+        "attached_to": "TK-102",
+        "symbol_bbox": {
+          "x1": 285.55,
+          "y1": 473.3,
+          "x2": 351.06,
+          "y2": 538.81
+        },
+        "label_bbox": {
+          "x1": 253.61,
+          "y1": 449.92,
+          "x2": 382.99,
+          "y2": 463.92
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "141 C",
+        "attached_to": "TK-101",
+        "symbol_bbox": {
+          "x1": 285.55,
+          "y1": 227.64,
+          "x2": 351.06,
+          "y2": 293.15
+        },
+        "label_bbox": {
+          "x1": 262.24,
+          "y1": 204.26,
+          "x2": 374.36,
+          "y2": 218.26
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "J-01",
+        "target": "V-101",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "V-101",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "TK-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "J-02",
+        "target": "V-102",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "V-102",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-02",
+        "target": "J-01",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "TK-101",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            2.7,
+            4.0
+          ],
+          [
+            2.7,
+            0.55
+          ],
+          [
+            5.3,
+            0.55
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "I-009",
+        "source": "TK-102",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            1.4,
+            1.8800000000000001
+          ],
+          [
+            1.4,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "I-010",
+        "source": "TK-101",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            1.4,
+            4.28
+          ],
+          [
+            1.4,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-004",
+        "vertical_edge_id": "E-008",
+        "x": 2.7,
+        "y": 1.6,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_simple_heavy_scan_01.png",
+    "metadata": {
+      "num_tanks": 4,
+      "num_pumps": 0,
+      "num_valves": 2,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 2,
+      "num_tjunctions": 2,
+      "num_crossings": 1
+    }
+  },
+  {
+    "diagram_id": "pid_medium_clean_01",
+    "seed": 430,
+    "complexity": "medium",
+    "perturbation": "clean",
+    "rows": 3,
+    "cols": 5,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 240.61,
+          "x2": 322.95,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 325.17,
+          "x2": 318.2,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 477.48,
+          "y1": 252.94,
+          "x2": 530.09,
+          "y2": 302.26
+        },
+        "label_bbox": {
+          "x1": 447.54,
+          "y1": 311.2,
+          "x2": 560.04,
+          "y2": 326.2
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 267.74,
+          "x2": 727.36,
+          "y2": 287.47
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 296.4,
+          "x2": 736.25,
+          "y2": 311.4
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 903.27,
+          "y1": 249.65,
+          "x2": 959.16,
+          "y2": 305.55
+        },
+        "label_bbox": {
+          "x1": 907.77,
+          "y1": 314.49,
+          "x2": 954.65,
+          "y2": 329.49
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 240.61,
+          "x2": 1177.8,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 325.17,
+          "x2": 1173.05,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 437.89,
+          "x2": 322.95,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 522.45,
+          "x2": 318.2,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 477.48,
+          "y1": 450.22,
+          "x2": 530.09,
+          "y2": 499.53
+        },
+        "label_bbox": {
+          "x1": 447.54,
+          "y1": 508.47,
+          "x2": 560.04,
+          "y2": 523.47
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 465.01,
+          "x2": 727.36,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 493.68,
+          "x2": 736.25,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 921.35,
+          "y1": 465.01,
+          "x2": 941.08,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 912.46,
+          "y1": 493.68,
+          "x2": 949.96,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 437.89,
+          "x2": 1177.8,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 522.45,
+          "x2": 1173.05,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 635.16,
+          "x2": 322.95,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 719.72,
+          "x2": 318.2,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 477.48,
+          "y1": 647.49,
+          "x2": 530.09,
+          "y2": 696.81
+        },
+        "label_bbox": {
+          "x1": 438.16,
+          "y1": 705.75,
+          "x2": 569.41,
+          "y2": 720.75
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 689.55,
+          "y1": 644.2,
+          "x2": 745.45,
+          "y2": 700.09
+        },
+        "label_bbox": {
+          "x1": 694.06,
+          "y1": 709.03,
+          "x2": 740.94,
+          "y2": 724.03
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 921.35,
+          "y1": 662.28,
+          "x2": 941.08,
+          "y2": 682.01
+        },
+        "label_bbox": {
+          "x1": 912.46,
+          "y1": 690.95,
+          "x2": 949.96,
+          "y2": 705.95
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 635.16,
+          "x2": 1177.8,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 719.72,
+          "x2": 1173.05,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "5.0 bar",
+        "attached_to": "P-102",
+        "symbol_bbox": {
+          "x1": 691.2,
+          "y1": 570.22,
+          "x2": 743.8,
+          "y2": 622.83
+        },
+        "label_bbox": {
+          "x1": 652.81,
+          "y1": 550.07,
+          "x2": 782.19,
+          "y2": 564.07
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 7.32,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "105 C",
+        "attached_to": "TK-101",
+        "symbol_bbox": {
+          "x1": 263.77,
+          "y1": 175.68,
+          "x2": 316.38,
+          "y2": 228.28
+        },
+        "label_bbox": {
+          "x1": 234.01,
+          "y1": 155.53,
+          "x2": 346.14,
+          "y2": 169.53
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "55 L/m",
+        "attached_to": "V-102",
+        "symbol_bbox": {
+          "x1": 477.48,
+          "y1": 372.95,
+          "x2": 530.09,
+          "y2": 425.56
+        },
+        "label_bbox": {
+          "x1": 443.41,
+          "y1": 352.8,
+          "x2": 564.16,
+          "y2": 366.8
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "V-101",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "V-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "J-01",
+        "target": "P-101",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "P-101",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "TK-102",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "V-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-02",
+        "target": "J-03",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "J-03",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "TK-103",
+        "target": "V-103",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "V-103",
+        "target": "P-102",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "P-102",
+        "target": "J-04",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "J-04",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "J-04",
+        "target": "J-03",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "TK-101",
+        "target": "V-103",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            2.7,
+            6.4
+          ],
+          [
+            2.7,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "J-01",
+        "target": "J-04",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            7.9,
+            6.4
+          ],
+          [
+            7.9,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "I-017",
+        "source": "P-102",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            6.6,
+            1.8800000000000001
+          ],
+          [
+            6.6,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "I-018",
+        "source": "TK-101",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            1.4,
+            6.680000000000001
+          ],
+          [
+            1.4,
+            7.04
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "I-019",
+        "source": "V-102",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            4.0,
+            4.28
+          ],
+          [
+            4.0,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-005",
+        "vertical_edge_id": "E-015",
+        "x": 2.7,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-007",
+        "vertical_edge_id": "E-016",
+        "x": 7.9,
+        "y": 4.0,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_medium_clean_01.png",
+    "metadata": {
+      "num_tanks": 6,
+      "num_pumps": 2,
+      "num_valves": 3,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 3,
+      "num_tjunctions": 4,
+      "num_crossings": 2
+    }
+  },
+  {
+    "diagram_id": "pid_medium_mild_scan_01",
+    "seed": 527,
+    "complexity": "medium",
+    "perturbation": "mild_scan",
+    "rows": 3,
+    "cols": 5,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 240.61,
+          "x2": 322.95,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 325.17,
+          "x2": 318.2,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 493.92,
+          "y1": 267.74,
+          "x2": 513.65,
+          "y2": 287.47
+        },
+        "label_bbox": {
+          "x1": 485.04,
+          "y1": 296.4,
+          "x2": 522.54,
+          "y2": 311.4
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 267.74,
+          "x2": 727.36,
+          "y2": 287.47
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 296.4,
+          "x2": 736.25,
+          "y2": 311.4
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 252.94,
+          "x2": 957.52,
+          "y2": 302.26
+        },
+        "label_bbox": {
+          "x1": 874.96,
+          "y1": 311.2,
+          "x2": 987.46,
+          "y2": 326.2
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 240.61,
+          "x2": 1177.8,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 325.17,
+          "x2": 1173.05,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 437.89,
+          "x2": 322.95,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 522.45,
+          "x2": 318.2,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 493.92,
+          "y1": 465.01,
+          "x2": 513.65,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 485.04,
+          "y1": 493.68,
+          "x2": 522.54,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 465.01,
+          "x2": 727.36,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 493.68,
+          "x2": 736.25,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "closed",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 450.22,
+          "x2": 957.52,
+          "y2": 499.53
+        },
+        "label_bbox": {
+          "x1": 865.59,
+          "y1": 508.47,
+          "x2": 996.84,
+          "y2": 523.47
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 437.89,
+          "x2": 1177.8,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 522.45,
+          "x2": 1173.05,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 635.16,
+          "x2": 322.95,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 719.72,
+          "x2": 318.2,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 475.84,
+          "y1": 644.2,
+          "x2": 531.73,
+          "y2": 700.09
+        },
+        "label_bbox": {
+          "x1": 480.35,
+          "y1": 709.03,
+          "x2": 527.23,
+          "y2": 724.03
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 689.55,
+          "y1": 644.2,
+          "x2": 745.45,
+          "y2": 700.09
+        },
+        "label_bbox": {
+          "x1": 694.06,
+          "y1": 709.03,
+          "x2": 740.94,
+          "y2": 724.03
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 647.49,
+          "x2": 957.52,
+          "y2": 696.81
+        },
+        "label_bbox": {
+          "x1": 874.96,
+          "y1": 705.75,
+          "x2": 987.46,
+          "y2": 720.75
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 635.16,
+          "x2": 1177.8,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 719.72,
+          "x2": 1173.05,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "3.9 bar",
+        "attached_to": "V-103",
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 570.22,
+          "x2": 957.52,
+          "y2": 622.83
+        },
+        "label_bbox": {
+          "x1": 866.52,
+          "y1": 550.07,
+          "x2": 995.9,
+          "y2": 564.07
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "59 C",
+        "attached_to": "TK-102",
+        "symbol_bbox": {
+          "x1": 263.77,
+          "y1": 372.95,
+          "x2": 316.38,
+          "y2": 425.56
+        },
+        "label_bbox": {
+          "x1": 238.33,
+          "y1": 352.8,
+          "x2": 341.83,
+          "y2": 366.8
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "153 L/m",
+        "attached_to": "P-102",
+        "symbol_bbox": {
+          "x1": 691.2,
+          "y1": 570.22,
+          "x2": 743.8,
+          "y2": 622.83
+        },
+        "label_bbox": {
+          "x1": 652.81,
+          "y1": 550.07,
+          "x2": 782.19,
+          "y2": 564.07
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "J-02",
+        "target": "V-101",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "V-101",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "TK-102",
+        "target": "J-03",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "J-03",
+        "target": "J-04",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-04",
+        "target": "V-102",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "V-102",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "TK-103",
+        "target": "P-101",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "P-101",
+        "target": "P-102",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "P-102",
+        "target": "V-103",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "V-103",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-04",
+        "target": "J-02",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "J-01",
+        "target": "J-03",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "J-01",
+        "target": "P-102",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            5.3,
+            6.4
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "TK-101",
+        "target": "P-101",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            2.7,
+            6.4
+          ],
+          [
+            2.7,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "I-017",
+        "source": "V-103",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            9.2,
+            1.8800000000000001
+          ],
+          [
+            9.2,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "I-018",
+        "source": "TK-102",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            1.4,
+            4.28
+          ],
+          [
+            1.4,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "I-019",
+        "source": "P-102",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            6.6,
+            1.8800000000000001
+          ],
+          [
+            6.6,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-006",
+        "vertical_edge_id": "E-015",
+        "x": 5.3,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-005",
+        "vertical_edge_id": "E-016",
+        "x": 2.7,
+        "y": 4.0,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_medium_mild_scan_01.png",
+    "metadata": {
+      "num_tanks": 6,
+      "num_pumps": 2,
+      "num_valves": 3,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 3,
+      "num_tjunctions": 4,
+      "num_crossings": 2
+    }
+  },
+  {
+    "diagram_id": "pid_medium_heavy_scan_01",
+    "seed": 624,
+    "complexity": "medium",
+    "perturbation": "heavy_scan",
+    "rows": 3,
+    "cols": 5,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 240.61,
+          "x2": 322.95,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 325.17,
+          "x2": 318.2,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 475.84,
+          "y1": 249.65,
+          "x2": 531.73,
+          "y2": 305.55
+        },
+        "label_bbox": {
+          "x1": 480.35,
+          "y1": 314.49,
+          "x2": 527.23,
+          "y2": 329.49
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 689.55,
+          "y1": 249.65,
+          "x2": 745.45,
+          "y2": 305.55
+        },
+        "label_bbox": {
+          "x1": 694.06,
+          "y1": 314.49,
+          "x2": 740.94,
+          "y2": 329.49
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 252.94,
+          "x2": 957.52,
+          "y2": 302.26
+        },
+        "label_bbox": {
+          "x1": 874.96,
+          "y1": 311.2,
+          "x2": 987.46,
+          "y2": 326.2
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 240.61,
+          "x2": 1177.8,
+          "y2": 314.59
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 325.17,
+          "x2": 1173.05,
+          "y2": 340.17
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 437.89,
+          "x2": 322.95,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 522.45,
+          "x2": 318.2,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 493.92,
+          "y1": 465.01,
+          "x2": 513.65,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 485.04,
+          "y1": 493.68,
+          "x2": 522.54,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 465.01,
+          "x2": 727.36,
+          "y2": 484.74
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 493.68,
+          "x2": 736.25,
+          "y2": 508.68
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 450.22,
+          "x2": 957.52,
+          "y2": 499.53
+        },
+        "label_bbox": {
+          "x1": 874.96,
+          "y1": 508.47,
+          "x2": 987.46,
+          "y2": 523.47
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 437.89,
+          "x2": 1177.8,
+          "y2": 511.86
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 522.45,
+          "x2": 1173.05,
+          "y2": 537.45
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 257.2,
+          "y1": 635.16,
+          "x2": 322.95,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 261.95,
+          "y1": 719.72,
+          "x2": 318.2,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 493.92,
+          "y1": 662.28,
+          "x2": 513.65,
+          "y2": 682.01
+        },
+        "label_bbox": {
+          "x1": 485.04,
+          "y1": 690.95,
+          "x2": 522.54,
+          "y2": 705.95
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 707.64,
+          "y1": 662.28,
+          "x2": 727.36,
+          "y2": 682.01
+        },
+        "label_bbox": {
+          "x1": 698.75,
+          "y1": 690.95,
+          "x2": 736.25,
+          "y2": 705.95
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 647.49,
+          "x2": 957.52,
+          "y2": 696.81
+        },
+        "label_bbox": {
+          "x1": 865.59,
+          "y1": 705.75,
+          "x2": 996.84,
+          "y2": 720.75
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1112.05,
+          "y1": 635.16,
+          "x2": 1177.8,
+          "y2": 709.14
+        },
+        "label_bbox": {
+          "x1": 1116.8,
+          "y1": 719.72,
+          "x2": 1173.05,
+          "y2": 734.72
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "2.8 bar",
+        "attached_to": "V-102",
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 372.95,
+          "x2": 957.52,
+          "y2": 425.56
+        },
+        "label_bbox": {
+          "x1": 866.52,
+          "y1": 352.8,
+          "x2": 995.9,
+          "y2": 366.8
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 7.32,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "113 C",
+        "attached_to": "P-102",
+        "symbol_bbox": {
+          "x1": 691.2,
+          "y1": 175.68,
+          "x2": 743.8,
+          "y2": 228.28
+        },
+        "label_bbox": {
+          "x1": 661.44,
+          "y1": 155.53,
+          "x2": 773.56,
+          "y2": 169.53
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 7.32,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "245 L/m",
+        "attached_to": "V-101",
+        "symbol_bbox": {
+          "x1": 904.91,
+          "y1": 175.68,
+          "x2": 957.52,
+          "y2": 228.28
+        },
+        "label_bbox": {
+          "x1": 866.52,
+          "y1": 155.53,
+          "x2": 995.9,
+          "y2": 169.53
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "P-101",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "P-101",
+        "target": "P-102",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "P-102",
+        "target": "V-101",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "V-101",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "TK-102",
+        "target": "J-01",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-02",
+        "target": "V-102",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "V-102",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "TK-103",
+        "target": "J-03",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "J-03",
+        "target": "J-04",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "J-04",
+        "target": "V-103",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "V-103",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-04",
+        "target": "J-02",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "J-01",
+        "target": "J-03",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "TK-101",
+        "target": "J-03",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            2.7,
+            6.4
+          ],
+          [
+            2.7,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "P-101",
+        "target": "J-04",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            5.3,
+            6.4
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "I-017",
+        "source": "V-102",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            9.2,
+            4.28
+          ],
+          [
+            9.2,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "I-018",
+        "source": "P-102",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            6.6,
+            6.680000000000001
+          ],
+          [
+            6.6,
+            7.04
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "I-019",
+        "source": "V-101",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            9.2,
+            6.680000000000001
+          ],
+          [
+            9.2,
+            7.04
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-005",
+        "vertical_edge_id": "E-015",
+        "x": 2.7,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-006",
+        "vertical_edge_id": "E-016",
+        "x": 5.3,
+        "y": 4.0,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_medium_heavy_scan_01.png",
+    "metadata": {
+      "num_tanks": 6,
+      "num_pumps": 2,
+      "num_valves": 3,
+      "num_closed_valves": 1,
+      "num_heat_exchangers": 0,
+      "num_sensors": 3,
+      "num_tjunctions": 4,
+      "num_crossings": 2
+    }
+  },
+  {
+    "diagram_id": "pid_complex_clean_01",
+    "seed": 721,
+    "complexity": "complex",
+    "perturbation": "clean",
+    "rows": 4,
+    "cols": 6,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 8.8,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 203.52,
+          "x2": 311.75,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 270.52,
+          "x2": 313.27,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 8.8,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 450.1,
+          "y1": 225.47,
+          "x2": 466.07,
+          "y2": 241.44
+        },
+        "label_bbox": {
+          "x1": 439.34,
+          "y1": 247.24,
+          "x2": 476.84,
+          "y2": 262.24
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 8.8,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 608.41,
+          "y1": 210.84,
+          "x2": 653.64,
+          "y2": 256.07
+        },
+        "label_bbox": {
+          "x1": 607.59,
+          "y1": 261.87,
+          "x2": 654.47,
+          "y2": 276.87
+        }
+      },
+      {
+        "id": "HX-101",
+        "kind": "heat_exchanger",
+        "label": "HX-101",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 8.8,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 778.7,
+          "y1": 208.18,
+          "x2": 829.25,
+          "y2": 258.73
+        },
+        "label_bbox": {
+          "x1": 775.85,
+          "y1": 264.53,
+          "x2": 832.1,
+          "y2": 279.53
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 8.8,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 213.5,
+          "x2": 998.2,
+          "y2": 253.41
+        },
+        "label_bbox": {
+          "x1": 920.66,
+          "y1": 259.21,
+          "x2": 1033.16,
+          "y2": 274.21
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 5,
+        "x": 14.4,
+        "y": 8.8,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 203.52,
+          "x2": 1176.46,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 270.52,
+          "x2": 1177.98,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 363.16,
+          "x2": 311.75,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 430.16,
+          "x2": 313.27,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 450.1,
+          "y1": 385.11,
+          "x2": 466.07,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 439.34,
+          "y1": 406.88,
+          "x2": 476.84,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 385.11,
+          "x2": 639.01,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 406.88,
+          "x2": 649.78,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 385.11,
+          "x2": 811.95,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 406.88,
+          "x2": 822.72,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 373.14,
+          "x2": 998.2,
+          "y2": 413.05
+        },
+        "label_bbox": {
+          "x1": 920.66,
+          "y1": 418.85,
+          "x2": 1033.16,
+          "y2": 433.85
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 5,
+        "x": 14.4,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 363.16,
+          "x2": 1176.46,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 430.16,
+          "x2": 1177.98,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 522.8,
+          "x2": 311.75,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 589.8,
+          "x2": 313.27,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 532.78,
+          "x2": 479.37,
+          "y2": 572.69
+        },
+        "label_bbox": {
+          "x1": 392.46,
+          "y1": 578.49,
+          "x2": 523.71,
+          "y2": 593.49
+        }
+      },
+      {
+        "id": "J-05",
+        "kind": "tjunction",
+        "label": "J-05",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 544.75,
+          "x2": 639.01,
+          "y2": 560.72
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 566.52,
+          "x2": 649.78,
+          "y2": 581.52
+        }
+      },
+      {
+        "id": "J-06",
+        "kind": "tjunction",
+        "label": "J-06",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 544.75,
+          "x2": 811.95,
+          "y2": 560.72
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 566.52,
+          "x2": 822.72,
+          "y2": 581.52
+        }
+      },
+      {
+        "id": "V-104",
+        "kind": "valve",
+        "label": "V-104",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 532.78,
+          "x2": 998.2,
+          "y2": 572.69
+        },
+        "label_bbox": {
+          "x1": 911.29,
+          "y1": 578.49,
+          "x2": 1042.54,
+          "y2": 593.49
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 5,
+        "x": 14.4,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 522.8,
+          "x2": 1176.46,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 589.8,
+          "x2": 1177.98,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "TK-104",
+        "kind": "tank",
+        "label": "TK-104",
+        "row": 3,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 682.44,
+          "x2": 311.75,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 749.44,
+          "x2": 313.27,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 3,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 435.47,
+          "y1": 689.76,
+          "x2": 480.7,
+          "y2": 734.99
+        },
+        "label_bbox": {
+          "x1": 434.65,
+          "y1": 740.79,
+          "x2": 481.52,
+          "y2": 755.79
+        }
+      },
+      {
+        "id": "P-103",
+        "kind": "pump",
+        "label": "P-103",
+        "row": 3,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 608.41,
+          "y1": 689.76,
+          "x2": 653.64,
+          "y2": 734.99
+        },
+        "label_bbox": {
+          "x1": 607.59,
+          "y1": 740.79,
+          "x2": 654.47,
+          "y2": 755.79
+        }
+      },
+      {
+        "id": "HX-102",
+        "kind": "heat_exchanger",
+        "label": "HX-102",
+        "row": 3,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 778.7,
+          "y1": 687.1,
+          "x2": 829.25,
+          "y2": 737.65
+        },
+        "label_bbox": {
+          "x1": 775.85,
+          "y1": 743.45,
+          "x2": 832.1,
+          "y2": 758.45
+        }
+      },
+      {
+        "id": "V-105",
+        "kind": "valve",
+        "label": "V-105",
+        "row": 3,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 692.42,
+          "x2": 998.2,
+          "y2": 732.33
+        },
+        "label_bbox": {
+          "x1": 920.66,
+          "y1": 738.13,
+          "x2": 1033.16,
+          "y2": 753.13
+        }
+      },
+      {
+        "id": "TK-204",
+        "kind": "sink",
+        "label": "TK-204",
+        "row": 3,
+        "col": 5,
+        "x": 14.4,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 682.44,
+          "x2": 1176.46,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 749.44,
+          "x2": 1177.98,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 9.72,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "5.6 bar",
+        "attached_to": "V-101",
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 150.98,
+          "x2": 998.2,
+          "y2": 193.55
+        },
+        "label_bbox": {
+          "x1": 912.23,
+          "y1": 133.33,
+          "x2": 1041.6,
+          "y2": 147.33
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "44 C",
+        "attached_to": "V-104",
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 470.25,
+          "x2": 998.2,
+          "y2": 512.82
+        },
+        "label_bbox": {
+          "x1": 925.16,
+          "y1": 452.61,
+          "x2": 1028.66,
+          "y2": 466.61
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 3,
+        "col": 4,
+        "x": 11.8,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "47 L/m",
+        "attached_to": "V-105",
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 629.89,
+          "x2": 998.2,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 916.54,
+          "y1": 612.25,
+          "x2": 1037.29,
+          "y2": 626.25
+        }
+      },
+      {
+        "id": "PT-202",
+        "kind": "sensor",
+        "label": "PT-202",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "6.6 bar",
+        "attached_to": "TK-103",
+        "symbol_bbox": {
+          "x1": 263.86,
+          "y1": 470.25,
+          "x2": 306.43,
+          "y2": 512.82
+        },
+        "label_bbox": {
+          "x1": 220.46,
+          "y1": 452.61,
+          "x2": 349.83,
+          "y2": 466.61
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            1.4,
+            8.8
+          ],
+          [
+            4.0,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "J-01",
+        "target": "P-101",
+        "waypoints": [
+          [
+            4.0,
+            8.8
+          ],
+          [
+            6.6,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "P-101",
+        "target": "HX-101",
+        "waypoints": [
+          [
+            6.6,
+            8.8
+          ],
+          [
+            9.2,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "HX-101",
+        "target": "V-101",
+        "waypoints": [
+          [
+            9.2,
+            8.8
+          ],
+          [
+            11.8,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "V-101",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            11.8,
+            8.8
+          ],
+          [
+            14.4,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "TK-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "J-02",
+        "target": "J-03",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "J-03",
+        "target": "J-04",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "J-04",
+        "target": "V-102",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "V-102",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            11.8,
+            6.4
+          ],
+          [
+            14.4,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "TK-103",
+        "target": "V-103",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "V-103",
+        "target": "J-05",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-05",
+        "target": "J-06",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "J-06",
+        "target": "V-104",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "V-104",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            11.8,
+            4.0
+          ],
+          [
+            14.4,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "TK-104",
+        "target": "P-102",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "L-117",
+        "source": "P-102",
+        "target": "P-103",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "L-118",
+        "source": "P-103",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "L-119",
+        "source": "HX-102",
+        "target": "V-105",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-020",
+        "pipe_id": "L-120",
+        "source": "V-105",
+        "target": "TK-204",
+        "waypoints": [
+          [
+            11.8,
+            1.6
+          ],
+          [
+            14.4,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-021",
+        "pipe_id": "L-121",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            8.8
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-022",
+        "pipe_id": "L-122",
+        "source": "J-04",
+        "target": "J-06",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-023",
+        "pipe_id": "L-123",
+        "source": "J-05",
+        "target": "J-03",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-024",
+        "pipe_id": "L-124",
+        "source": "P-101",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            6.6,
+            8.8
+          ],
+          [
+            7.9,
+            8.8
+          ],
+          [
+            7.9,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-025",
+        "pipe_id": "L-125",
+        "source": "J-01",
+        "target": "J-05",
+        "waypoints": [
+          [
+            4.0,
+            8.8
+          ],
+          [
+            5.3,
+            8.8
+          ],
+          [
+            5.3,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-026",
+        "pipe_id": "I-026",
+        "source": "V-101",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            11.8,
+            9.08
+          ],
+          [
+            11.8,
+            9.440000000000001
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-027",
+        "pipe_id": "I-027",
+        "source": "V-104",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            11.8,
+            4.28
+          ],
+          [
+            11.8,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-028",
+        "pipe_id": "I-028",
+        "source": "V-105",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            11.8,
+            1.8800000000000001
+          ],
+          [
+            11.8,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-029",
+        "pipe_id": "I-029",
+        "source": "TK-103",
+        "target": "PT-202",
+        "waypoints": [
+          [
+            1.4,
+            4.28
+          ],
+          [
+            1.4,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-008",
+        "vertical_edge_id": "E-024",
+        "x": 7.9,
+        "y": 6.4,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-013",
+        "vertical_edge_id": "E-024",
+        "x": 7.9,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-03",
+        "horizontal_edge_id": "E-007",
+        "vertical_edge_id": "E-025",
+        "x": 5.3,
+        "y": 6.4,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_complex_clean_01.png",
+    "metadata": {
+      "num_tanks": 8,
+      "num_pumps": 3,
+      "num_valves": 5,
+      "num_closed_valves": 2,
+      "num_heat_exchangers": 2,
+      "num_sensors": 4,
+      "num_tjunctions": 6,
+      "num_crossings": 3
+    }
+  },
+  {
+    "diagram_id": "pid_complex_mild_scan_01",
+    "seed": 818,
+    "complexity": "complex",
+    "perturbation": "mild_scan",
+    "rows": 4,
+    "cols": 6,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 8.8,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 203.52,
+          "x2": 311.75,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 270.52,
+          "x2": 313.27,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 8.8,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 435.47,
+          "y1": 210.84,
+          "x2": 480.7,
+          "y2": 256.07
+        },
+        "label_bbox": {
+          "x1": 434.65,
+          "y1": 261.87,
+          "x2": 481.52,
+          "y2": 276.87
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 8.8,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 608.41,
+          "y1": 210.84,
+          "x2": 653.64,
+          "y2": 256.07
+        },
+        "label_bbox": {
+          "x1": 607.59,
+          "y1": 261.87,
+          "x2": 654.47,
+          "y2": 276.87
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 8.8,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 782.69,
+          "y1": 213.5,
+          "x2": 825.26,
+          "y2": 253.41
+        },
+        "label_bbox": {
+          "x1": 738.35,
+          "y1": 259.21,
+          "x2": 869.6,
+          "y2": 274.21
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 8.8,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 968.93,
+          "y1": 225.47,
+          "x2": 984.9,
+          "y2": 241.44
+        },
+        "label_bbox": {
+          "x1": 958.16,
+          "y1": 247.24,
+          "x2": 995.66,
+          "y2": 262.24
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 5,
+        "x": 14.4,
+        "y": 8.8,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 203.52,
+          "x2": 1176.46,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 270.52,
+          "x2": 1177.98,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 363.16,
+          "x2": 311.75,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 430.16,
+          "x2": 313.27,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 373.14,
+          "x2": 479.37,
+          "y2": 413.05
+        },
+        "label_bbox": {
+          "x1": 401.84,
+          "y1": 418.85,
+          "x2": 514.34,
+          "y2": 433.85
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 385.11,
+          "x2": 639.01,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 406.88,
+          "x2": 649.78,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "P-103",
+        "kind": "pump",
+        "label": "P-103",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 781.36,
+          "y1": 370.48,
+          "x2": 826.59,
+          "y2": 415.71
+        },
+        "label_bbox": {
+          "x1": 780.53,
+          "y1": 421.51,
+          "x2": 827.41,
+          "y2": 436.51
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 968.93,
+          "y1": 385.11,
+          "x2": 984.9,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 958.16,
+          "y1": 406.88,
+          "x2": 995.66,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 5,
+        "x": 14.4,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 363.16,
+          "x2": 1176.46,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 430.16,
+          "x2": 1177.98,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 522.8,
+          "x2": 311.75,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 589.8,
+          "x2": 313.27,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "HX-101",
+        "kind": "heat_exchanger",
+        "label": "HX-101",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 432.81,
+          "y1": 527.46,
+          "x2": 483.36,
+          "y2": 578.01
+        },
+        "label_bbox": {
+          "x1": 429.96,
+          "y1": 583.81,
+          "x2": 486.21,
+          "y2": 598.81
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 544.75,
+          "x2": 639.01,
+          "y2": 560.72
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 566.52,
+          "x2": 649.78,
+          "y2": 581.52
+        }
+      },
+      {
+        "id": "J-05",
+        "kind": "tjunction",
+        "label": "J-05",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 544.75,
+          "x2": 811.95,
+          "y2": 560.72
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 566.52,
+          "x2": 822.72,
+          "y2": 581.52
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 532.78,
+          "x2": 998.2,
+          "y2": 572.69
+        },
+        "label_bbox": {
+          "x1": 920.66,
+          "y1": 578.49,
+          "x2": 1033.16,
+          "y2": 593.49
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 5,
+        "x": 14.4,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 522.8,
+          "x2": 1176.46,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 589.8,
+          "x2": 1177.98,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "TK-104",
+        "kind": "tank",
+        "label": "TK-104",
+        "row": 3,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 682.44,
+          "x2": 311.75,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 749.44,
+          "x2": 313.27,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "HX-102",
+        "kind": "heat_exchanger",
+        "label": "HX-102",
+        "row": 3,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 432.81,
+          "y1": 687.1,
+          "x2": 483.36,
+          "y2": 737.65
+        },
+        "label_bbox": {
+          "x1": 429.96,
+          "y1": 743.45,
+          "x2": 486.21,
+          "y2": 758.45
+        }
+      },
+      {
+        "id": "V-104",
+        "kind": "valve",
+        "label": "V-104",
+        "row": 3,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 692.42,
+          "x2": 652.31,
+          "y2": 732.33
+        },
+        "label_bbox": {
+          "x1": 574.78,
+          "y1": 738.13,
+          "x2": 687.28,
+          "y2": 753.13
+        }
+      },
+      {
+        "id": "J-06",
+        "kind": "tjunction",
+        "label": "J-06",
+        "row": 3,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 704.39,
+          "x2": 811.95,
+          "y2": 720.36
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 726.16,
+          "x2": 822.72,
+          "y2": 741.16
+        }
+      },
+      {
+        "id": "V-105",
+        "kind": "valve",
+        "label": "V-105",
+        "row": 3,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 955.63,
+          "y1": 692.42,
+          "x2": 998.2,
+          "y2": 732.33
+        },
+        "label_bbox": {
+          "x1": 911.29,
+          "y1": 738.13,
+          "x2": 1042.54,
+          "y2": 753.13
+        }
+      },
+      {
+        "id": "TK-204",
+        "kind": "sink",
+        "label": "TK-204",
+        "row": 3,
+        "col": 5,
+        "x": 14.4,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 682.44,
+          "x2": 1176.46,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 749.44,
+          "x2": 1177.98,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 9.72,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "4.2 bar",
+        "attached_to": "P-102",
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 150.98,
+          "x2": 652.31,
+          "y2": 193.55
+        },
+        "label_bbox": {
+          "x1": 566.34,
+          "y1": 133.33,
+          "x2": 695.72,
+          "y2": 147.33
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 3,
+        "col": 0,
+        "x": 1.4,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "138 C",
+        "attached_to": "TK-104",
+        "symbol_bbox": {
+          "x1": 263.86,
+          "y1": 629.89,
+          "x2": 306.43,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 229.08,
+          "y1": 612.25,
+          "x2": 341.21,
+          "y2": 626.25
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 3,
+        "col": 1,
+        "x": 4.0,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "126 L/m",
+        "attached_to": "HX-102",
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 629.89,
+          "x2": 479.37,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 393.4,
+          "y1": 612.25,
+          "x2": 522.77,
+          "y2": 626.25
+        }
+      },
+      {
+        "id": "PT-202",
+        "kind": "sensor",
+        "label": "PT-202",
+        "row": 3,
+        "col": 2,
+        "x": 6.6,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "5.8 bar",
+        "attached_to": "V-104",
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 629.89,
+          "x2": 652.31,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 566.34,
+          "y1": 612.25,
+          "x2": 695.72,
+          "y2": 626.25
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "P-101",
+        "waypoints": [
+          [
+            1.4,
+            8.8
+          ],
+          [
+            4.0,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "P-101",
+        "target": "P-102",
+        "waypoints": [
+          [
+            4.0,
+            8.8
+          ],
+          [
+            6.6,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "P-102",
+        "target": "V-101",
+        "waypoints": [
+          [
+            6.6,
+            8.8
+          ],
+          [
+            9.2,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "V-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            9.2,
+            8.8
+          ],
+          [
+            11.8,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "J-01",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            11.8,
+            8.8
+          ],
+          [
+            14.4,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "TK-102",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "V-102",
+        "target": "J-02",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "J-02",
+        "target": "P-103",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "P-103",
+        "target": "J-03",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "J-03",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            11.8,
+            6.4
+          ],
+          [
+            14.4,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "TK-103",
+        "target": "HX-101",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "HX-101",
+        "target": "J-04",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-04",
+        "target": "J-05",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "J-05",
+        "target": "V-103",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "V-103",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            11.8,
+            4.0
+          ],
+          [
+            14.4,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "TK-104",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "L-117",
+        "source": "HX-102",
+        "target": "V-104",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "L-118",
+        "source": "V-104",
+        "target": "J-06",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "L-119",
+        "source": "J-06",
+        "target": "V-105",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-020",
+        "pipe_id": "L-120",
+        "source": "V-105",
+        "target": "TK-204",
+        "waypoints": [
+          [
+            11.8,
+            1.6
+          ],
+          [
+            14.4,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-021",
+        "pipe_id": "L-121",
+        "source": "J-03",
+        "target": "J-01",
+        "waypoints": [
+          [
+            11.8,
+            6.4
+          ],
+          [
+            11.8,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-022",
+        "pipe_id": "L-122",
+        "source": "J-06",
+        "target": "J-05",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-023",
+        "pipe_id": "L-123",
+        "source": "J-02",
+        "target": "J-04",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-024",
+        "pipe_id": "L-124",
+        "source": "TK-101",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            1.4,
+            8.8
+          ],
+          [
+            2.7,
+            8.8
+          ],
+          [
+            2.7,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-025",
+        "pipe_id": "L-125",
+        "source": "V-102",
+        "target": "V-104",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            5.3,
+            6.4
+          ],
+          [
+            5.3,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-026",
+        "pipe_id": "I-026",
+        "source": "P-102",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            6.6,
+            9.08
+          ],
+          [
+            6.6,
+            9.440000000000001
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-027",
+        "pipe_id": "I-027",
+        "source": "TK-104",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            1.4,
+            1.8800000000000001
+          ],
+          [
+            1.4,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-028",
+        "pipe_id": "I-028",
+        "source": "HX-102",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            4.0,
+            1.8800000000000001
+          ],
+          [
+            4.0,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-029",
+        "pipe_id": "I-029",
+        "source": "V-104",
+        "target": "PT-202",
+        "waypoints": [
+          [
+            6.6,
+            1.8800000000000001
+          ],
+          [
+            6.6,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-006",
+        "vertical_edge_id": "E-024",
+        "x": 2.7,
+        "y": 6.4,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-011",
+        "vertical_edge_id": "E-024",
+        "x": 2.7,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-03",
+        "horizontal_edge_id": "E-012",
+        "vertical_edge_id": "E-025",
+        "x": 5.3,
+        "y": 4.0,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_complex_mild_scan_01.png",
+    "metadata": {
+      "num_tanks": 8,
+      "num_pumps": 3,
+      "num_valves": 5,
+      "num_closed_valves": 2,
+      "num_heat_exchangers": 2,
+      "num_sensors": 4,
+      "num_tjunctions": 6,
+      "num_crossings": 3
+    }
+  },
+  {
+    "diagram_id": "pid_complex_heavy_scan_01",
+    "seed": 915,
+    "complexity": "complex",
+    "perturbation": "heavy_scan",
+    "rows": 4,
+    "cols": 6,
+    "nodes": [
+      {
+        "id": "TK-101",
+        "kind": "tank",
+        "label": "TK-101",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 8.8,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 203.52,
+          "x2": 311.75,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 270.52,
+          "x2": 313.27,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "HX-101",
+        "kind": "heat_exchanger",
+        "label": "HX-101",
+        "row": 0,
+        "col": 1,
+        "x": 4.0,
+        "y": 8.8,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 432.81,
+          "y1": 208.18,
+          "x2": 483.36,
+          "y2": 258.73
+        },
+        "label_bbox": {
+          "x1": 429.96,
+          "y1": 264.53,
+          "x2": 486.21,
+          "y2": 279.53
+        }
+      },
+      {
+        "id": "V-101",
+        "kind": "valve",
+        "label": "V-101",
+        "row": 0,
+        "col": 2,
+        "x": 6.6,
+        "y": 8.8,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 213.5,
+          "x2": 652.31,
+          "y2": 253.41
+        },
+        "label_bbox": {
+          "x1": 565.4,
+          "y1": 259.21,
+          "x2": 696.65,
+          "y2": 274.21
+        }
+      },
+      {
+        "id": "J-01",
+        "kind": "tjunction",
+        "label": "J-01",
+        "row": 0,
+        "col": 3,
+        "x": 9.2,
+        "y": 8.8,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 225.47,
+          "x2": 811.95,
+          "y2": 241.44
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 247.24,
+          "x2": 822.72,
+          "y2": 262.24
+        }
+      },
+      {
+        "id": "J-02",
+        "kind": "tjunction",
+        "label": "J-02",
+        "row": 0,
+        "col": 4,
+        "x": 11.8,
+        "y": 8.8,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 968.93,
+          "y1": 225.47,
+          "x2": 984.9,
+          "y2": 241.44
+        },
+        "label_bbox": {
+          "x1": 958.16,
+          "y1": 247.24,
+          "x2": 995.66,
+          "y2": 262.24
+        }
+      },
+      {
+        "id": "TK-201",
+        "kind": "sink",
+        "label": "TK-201",
+        "row": 0,
+        "col": 5,
+        "x": 14.4,
+        "y": 8.8,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 203.52,
+          "x2": 1176.46,
+          "y2": 263.39
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 270.52,
+          "x2": 1177.98,
+          "y2": 285.52
+        }
+      },
+      {
+        "id": "TK-102",
+        "kind": "tank",
+        "label": "TK-102",
+        "row": 1,
+        "col": 0,
+        "x": 1.4,
+        "y": 6.4,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 363.16,
+          "x2": 311.75,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 430.16,
+          "x2": 313.27,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "V-102",
+        "kind": "valve",
+        "label": "V-102",
+        "row": 1,
+        "col": 1,
+        "x": 4.0,
+        "y": 6.4,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 373.14,
+          "x2": 479.37,
+          "y2": 413.05
+        },
+        "label_bbox": {
+          "x1": 401.84,
+          "y1": 418.85,
+          "x2": 514.34,
+          "y2": 433.85
+        }
+      },
+      {
+        "id": "J-03",
+        "kind": "tjunction",
+        "label": "J-03",
+        "row": 1,
+        "col": 2,
+        "x": 6.6,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 385.11,
+          "x2": 639.01,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 406.88,
+          "x2": 649.78,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "J-04",
+        "kind": "tjunction",
+        "label": "J-04",
+        "row": 1,
+        "col": 3,
+        "x": 9.2,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 795.99,
+          "y1": 385.11,
+          "x2": 811.95,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 785.22,
+          "y1": 406.88,
+          "x2": 822.72,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "J-05",
+        "kind": "tjunction",
+        "label": "J-05",
+        "row": 1,
+        "col": 4,
+        "x": 11.8,
+        "y": 6.4,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 968.93,
+          "y1": 385.11,
+          "x2": 984.9,
+          "y2": 401.08
+        },
+        "label_bbox": {
+          "x1": 958.16,
+          "y1": 406.88,
+          "x2": 995.66,
+          "y2": 421.88
+        }
+      },
+      {
+        "id": "TK-202",
+        "kind": "sink",
+        "label": "TK-202",
+        "row": 1,
+        "col": 5,
+        "x": 14.4,
+        "y": 6.4,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 363.16,
+          "x2": 1176.46,
+          "y2": 423.03
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 430.16,
+          "x2": 1177.98,
+          "y2": 445.16
+        }
+      },
+      {
+        "id": "TK-103",
+        "kind": "tank",
+        "label": "TK-103",
+        "row": 2,
+        "col": 0,
+        "x": 1.4,
+        "y": 4.0,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 522.8,
+          "x2": 311.75,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 589.8,
+          "x2": 313.27,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "V-103",
+        "kind": "valve",
+        "label": "V-103",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.0,
+        "state": "open",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 532.78,
+          "x2": 479.37,
+          "y2": 572.69
+        },
+        "label_bbox": {
+          "x1": 401.84,
+          "y1": 578.49,
+          "x2": 514.34,
+          "y2": 593.49
+        }
+      },
+      {
+        "id": "J-06",
+        "kind": "tjunction",
+        "label": "J-06",
+        "row": 2,
+        "col": 2,
+        "x": 6.6,
+        "y": 4.0,
+        "state": "connected",
+        "subtype": "tee",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 623.05,
+          "y1": 544.75,
+          "x2": 639.01,
+          "y2": 560.72
+        },
+        "label_bbox": {
+          "x1": 612.28,
+          "y1": 566.52,
+          "x2": 649.78,
+          "y2": 581.52
+        }
+      },
+      {
+        "id": "P-101",
+        "kind": "pump",
+        "label": "P-101",
+        "row": 2,
+        "col": 3,
+        "x": 9.2,
+        "y": 4.0,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 781.36,
+          "y1": 530.12,
+          "x2": 826.59,
+          "y2": 575.35
+        },
+        "label_bbox": {
+          "x1": 780.53,
+          "y1": 581.15,
+          "x2": 827.41,
+          "y2": 596.15
+        }
+      },
+      {
+        "id": "P-102",
+        "kind": "pump",
+        "label": "P-102",
+        "row": 2,
+        "col": 4,
+        "x": 11.8,
+        "y": 4.0,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 954.3,
+          "y1": 530.12,
+          "x2": 999.53,
+          "y2": 575.35
+        },
+        "label_bbox": {
+          "x1": 953.48,
+          "y1": 581.15,
+          "x2": 1000.35,
+          "y2": 596.15
+        }
+      },
+      {
+        "id": "TK-203",
+        "kind": "sink",
+        "label": "TK-203",
+        "row": 2,
+        "col": 5,
+        "x": 14.4,
+        "y": 4.0,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 522.8,
+          "x2": 1176.46,
+          "y2": 582.67
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 589.8,
+          "x2": 1177.98,
+          "y2": 604.8
+        }
+      },
+      {
+        "id": "TK-104",
+        "kind": "tank",
+        "label": "TK-104",
+        "row": 3,
+        "col": 0,
+        "x": 1.4,
+        "y": 1.6,
+        "state": "source",
+        "subtype": "feed_tank",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 258.54,
+          "y1": 682.44,
+          "x2": 311.75,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 257.02,
+          "y1": 749.44,
+          "x2": 313.27,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "V-104",
+        "kind": "valve",
+        "label": "V-104",
+        "row": 3,
+        "col": 1,
+        "x": 4.0,
+        "y": 1.6,
+        "state": "open",
+        "subtype": "ball",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 692.42,
+          "x2": 479.37,
+          "y2": 732.33
+        },
+        "label_bbox": {
+          "x1": 401.84,
+          "y1": 738.13,
+          "x2": 514.34,
+          "y2": 753.13
+        }
+      },
+      {
+        "id": "V-105",
+        "kind": "valve",
+        "label": "V-105",
+        "row": 3,
+        "col": 2,
+        "x": 6.6,
+        "y": 1.6,
+        "state": "closed",
+        "subtype": "gate",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 692.42,
+          "x2": 652.31,
+          "y2": 732.33
+        },
+        "label_bbox": {
+          "x1": 565.4,
+          "y1": 738.13,
+          "x2": 696.65,
+          "y2": 753.13
+        }
+      },
+      {
+        "id": "P-103",
+        "kind": "pump",
+        "label": "P-103",
+        "row": 3,
+        "col": 3,
+        "x": 9.2,
+        "y": 1.6,
+        "state": "running",
+        "subtype": "centrifugal",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 781.36,
+          "y1": 689.76,
+          "x2": 826.59,
+          "y2": 734.99
+        },
+        "label_bbox": {
+          "x1": 780.53,
+          "y1": 740.79,
+          "x2": 827.41,
+          "y2": 755.79
+        }
+      },
+      {
+        "id": "HX-102",
+        "kind": "heat_exchanger",
+        "label": "HX-102",
+        "row": 3,
+        "col": 4,
+        "x": 11.8,
+        "y": 1.6,
+        "state": "normal",
+        "subtype": "shell_tube",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 951.64,
+          "y1": 687.1,
+          "x2": 1002.19,
+          "y2": 737.65
+        },
+        "label_bbox": {
+          "x1": 948.79,
+          "y1": 743.45,
+          "x2": 1005.04,
+          "y2": 758.45
+        }
+      },
+      {
+        "id": "TK-204",
+        "kind": "sink",
+        "label": "TK-204",
+        "row": 3,
+        "col": 5,
+        "x": 14.4,
+        "y": 1.6,
+        "state": "receiving",
+        "subtype": "product_vessel",
+        "reading": null,
+        "attached_to": null,
+        "symbol_bbox": {
+          "x1": 1123.25,
+          "y1": 682.44,
+          "x2": 1176.46,
+          "y2": 742.31
+        },
+        "label_bbox": {
+          "x1": 1121.73,
+          "y1": 749.44,
+          "x2": 1177.98,
+          "y2": 764.44
+        }
+      },
+      {
+        "id": "PT-201",
+        "kind": "sensor",
+        "label": "PT-201",
+        "row": 0,
+        "col": 0,
+        "x": 1.4,
+        "y": 9.72,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "3.7 bar",
+        "attached_to": "TK-101",
+        "symbol_bbox": {
+          "x1": 263.86,
+          "y1": 150.98,
+          "x2": 306.43,
+          "y2": 193.55
+        },
+        "label_bbox": {
+          "x1": 220.46,
+          "y1": 133.33,
+          "x2": 349.83,
+          "y2": 147.33
+        }
+      },
+      {
+        "id": "TT-301",
+        "kind": "sensor",
+        "label": "TT-301",
+        "row": 3,
+        "col": 2,
+        "x": 6.6,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "temperature",
+        "reading": "125 C",
+        "attached_to": "V-105",
+        "symbol_bbox": {
+          "x1": 609.74,
+          "y1": 629.89,
+          "x2": 652.31,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 574.97,
+          "y1": 612.25,
+          "x2": 687.09,
+          "y2": 626.25
+        }
+      },
+      {
+        "id": "FT-401",
+        "kind": "sensor",
+        "label": "FT-401",
+        "row": 2,
+        "col": 1,
+        "x": 4.0,
+        "y": 4.92,
+        "state": "active",
+        "subtype": "flow",
+        "reading": "53 L/m",
+        "attached_to": "V-103",
+        "symbol_bbox": {
+          "x1": 436.8,
+          "y1": 470.25,
+          "x2": 479.37,
+          "y2": 512.82
+        },
+        "label_bbox": {
+          "x1": 397.71,
+          "y1": 452.61,
+          "x2": 518.46,
+          "y2": 466.61
+        }
+      },
+      {
+        "id": "PT-202",
+        "kind": "sensor",
+        "label": "PT-202",
+        "row": 3,
+        "col": 3,
+        "x": 9.2,
+        "y": 2.52,
+        "state": "active",
+        "subtype": "pressure",
+        "reading": "3.7 bar",
+        "attached_to": "P-103",
+        "symbol_bbox": {
+          "x1": 782.69,
+          "y1": 629.89,
+          "x2": 825.26,
+          "y2": 672.46
+        },
+        "label_bbox": {
+          "x1": 739.28,
+          "y1": 612.25,
+          "x2": 868.66,
+          "y2": 626.25
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "E-001",
+        "pipe_id": "L-101",
+        "source": "TK-101",
+        "target": "HX-101",
+        "waypoints": [
+          [
+            1.4,
+            8.8
+          ],
+          [
+            4.0,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-002",
+        "pipe_id": "L-102",
+        "source": "HX-101",
+        "target": "V-101",
+        "waypoints": [
+          [
+            4.0,
+            8.8
+          ],
+          [
+            6.6,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-003",
+        "pipe_id": "L-103",
+        "source": "V-101",
+        "target": "J-01",
+        "waypoints": [
+          [
+            6.6,
+            8.8
+          ],
+          [
+            9.2,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-004",
+        "pipe_id": "L-104",
+        "source": "J-01",
+        "target": "J-02",
+        "waypoints": [
+          [
+            9.2,
+            8.8
+          ],
+          [
+            11.8,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-005",
+        "pipe_id": "L-105",
+        "source": "J-02",
+        "target": "TK-201",
+        "waypoints": [
+          [
+            11.8,
+            8.8
+          ],
+          [
+            14.4,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-006",
+        "pipe_id": "L-106",
+        "source": "TK-102",
+        "target": "V-102",
+        "waypoints": [
+          [
+            1.4,
+            6.4
+          ],
+          [
+            4.0,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-007",
+        "pipe_id": "L-107",
+        "source": "V-102",
+        "target": "J-03",
+        "waypoints": [
+          [
+            4.0,
+            6.4
+          ],
+          [
+            6.6,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-008",
+        "pipe_id": "L-108",
+        "source": "J-03",
+        "target": "J-04",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-009",
+        "pipe_id": "L-109",
+        "source": "J-04",
+        "target": "J-05",
+        "waypoints": [
+          [
+            9.2,
+            6.4
+          ],
+          [
+            11.8,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-010",
+        "pipe_id": "L-110",
+        "source": "J-05",
+        "target": "TK-202",
+        "waypoints": [
+          [
+            11.8,
+            6.4
+          ],
+          [
+            14.4,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-011",
+        "pipe_id": "L-111",
+        "source": "TK-103",
+        "target": "V-103",
+        "waypoints": [
+          [
+            1.4,
+            4.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-012",
+        "pipe_id": "L-112",
+        "source": "V-103",
+        "target": "J-06",
+        "waypoints": [
+          [
+            4.0,
+            4.0
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-013",
+        "pipe_id": "L-113",
+        "source": "J-06",
+        "target": "P-101",
+        "waypoints": [
+          [
+            6.6,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-014",
+        "pipe_id": "L-114",
+        "source": "P-101",
+        "target": "P-102",
+        "waypoints": [
+          [
+            9.2,
+            4.0
+          ],
+          [
+            11.8,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-015",
+        "pipe_id": "L-115",
+        "source": "P-102",
+        "target": "TK-203",
+        "waypoints": [
+          [
+            11.8,
+            4.0
+          ],
+          [
+            14.4,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-016",
+        "pipe_id": "L-116",
+        "source": "TK-104",
+        "target": "V-104",
+        "waypoints": [
+          [
+            1.4,
+            1.6
+          ],
+          [
+            4.0,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-017",
+        "pipe_id": "L-117",
+        "source": "V-104",
+        "target": "V-105",
+        "waypoints": [
+          [
+            4.0,
+            1.6
+          ],
+          [
+            6.6,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-018",
+        "pipe_id": "L-118",
+        "source": "V-105",
+        "target": "P-103",
+        "waypoints": [
+          [
+            6.6,
+            1.6
+          ],
+          [
+            9.2,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-019",
+        "pipe_id": "L-119",
+        "source": "P-103",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            9.2,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-020",
+        "pipe_id": "L-120",
+        "source": "HX-102",
+        "target": "TK-204",
+        "waypoints": [
+          [
+            11.8,
+            1.6
+          ],
+          [
+            14.4,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-021",
+        "pipe_id": "L-121",
+        "source": "J-01",
+        "target": "J-04",
+        "waypoints": [
+          [
+            9.2,
+            8.8
+          ],
+          [
+            9.2,
+            6.4
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-022",
+        "pipe_id": "L-122",
+        "source": "J-03",
+        "target": "J-06",
+        "waypoints": [
+          [
+            6.6,
+            6.4
+          ],
+          [
+            6.6,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-023",
+        "pipe_id": "L-123",
+        "source": "J-05",
+        "target": "J-02",
+        "waypoints": [
+          [
+            11.8,
+            6.4
+          ],
+          [
+            11.8,
+            8.8
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-024",
+        "pipe_id": "L-124",
+        "source": "J-01",
+        "target": "HX-102",
+        "waypoints": [
+          [
+            9.2,
+            8.8
+          ],
+          [
+            10.5,
+            8.8
+          ],
+          [
+            10.5,
+            1.6
+          ],
+          [
+            11.8,
+            1.6
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-025",
+        "pipe_id": "L-125",
+        "source": "V-101",
+        "target": "P-101",
+        "waypoints": [
+          [
+            6.6,
+            8.8
+          ],
+          [
+            7.9,
+            8.8
+          ],
+          [
+            7.9,
+            4.0
+          ],
+          [
+            9.2,
+            4.0
+          ]
+        ],
+        "line_style": "process",
+        "has_arrow": true
+      },
+      {
+        "id": "E-026",
+        "pipe_id": "I-026",
+        "source": "TK-101",
+        "target": "PT-201",
+        "waypoints": [
+          [
+            1.4,
+            9.08
+          ],
+          [
+            1.4,
+            9.440000000000001
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-027",
+        "pipe_id": "I-027",
+        "source": "V-105",
+        "target": "TT-301",
+        "waypoints": [
+          [
+            6.6,
+            1.8800000000000001
+          ],
+          [
+            6.6,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-028",
+        "pipe_id": "I-028",
+        "source": "V-103",
+        "target": "FT-401",
+        "waypoints": [
+          [
+            4.0,
+            4.28
+          ],
+          [
+            4.0,
+            4.64
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      },
+      {
+        "id": "E-029",
+        "pipe_id": "I-029",
+        "source": "P-103",
+        "target": "PT-202",
+        "waypoints": [
+          [
+            9.2,
+            1.8800000000000001
+          ],
+          [
+            9.2,
+            2.24
+          ]
+        ],
+        "line_style": "instrument",
+        "has_arrow": false
+      }
+    ],
+    "crossings": [
+      {
+        "id": "X-01",
+        "horizontal_edge_id": "E-009",
+        "vertical_edge_id": "E-024",
+        "x": 10.5,
+        "y": 6.4,
+        "is_connected": false
+      },
+      {
+        "id": "X-02",
+        "horizontal_edge_id": "E-014",
+        "vertical_edge_id": "E-024",
+        "x": 10.5,
+        "y": 4.0,
+        "is_connected": false
+      },
+      {
+        "id": "X-03",
+        "horizontal_edge_id": "E-008",
+        "vertical_edge_id": "E-025",
+        "x": 7.9,
+        "y": 6.4,
+        "is_connected": false
+      }
+    ],
+    "image_width": 1400,
+    "image_height": 920,
+    "image_path": "outputs/tasks/images/pid_complex_heavy_scan_01.png",
+    "metadata": {
+      "num_tanks": 8,
+      "num_pumps": 3,
+      "num_valves": 5,
+      "num_closed_valves": 2,
+      "num_heat_exchangers": 2,
+      "num_sensors": 4,
+      "num_tjunctions": 6,
+      "num_crossings": 3
+    }
+  }
+]

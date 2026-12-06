@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Visual Task Factory — P&amp;ID Evaluation Inspector</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+  header { background: #0f172a; color: #ffffff; padding: 20px 32px; }
+  header h1 { margin: 0 0 6px 0; font-size: 22px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  main { max-width: 1380px; margin: 24px auto; padding: 0 24px 48px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+  .card-title { font-size: 14px; color: #475569; font-weight: 600; }
+  .card-metric { font-size: 32px; font-weight: 700; color: #1d4ed8; margin: 6px 0; }
+  .card-sub { font-size: 13px; color: #64748b; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .chart-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; text-align: center; }
+  .chart-box img { max-width: 100%; height: auto; border-radius: 6px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; background: #fff; padding: 14px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px; align-items: center; }
+  .filters select { padding: 6px 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #334155; }
+  .thumb { width: 130px; height: auto; border: 1px solid #cbd5e1; border-radius: 4px; }
+  .qcol { max-width: 360px; }
+  .muted { color: #64748b; font-size: 12px; }
+  .pill { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+  .badge.pass { background: #dcfce7; color: #166534; }
+  .badge.fail { background: #fee2e2; color: #991b1b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Visual Task Factory — Synthetic P&amp;ID Evaluation Inspector</h1>
+  <p>Innodata Frontier AI Hackathon (Track 2) &middot; Mode: mock &middot; Total Evaluations: 120</p>
+</header>
+<main>
+  <div class="cards">
+            <div class="card">
+              <div class="card-title">Gemini 2.5 Flash</div>
+              <div class="card-metric">62.5%</div>
+              <div class="card-sub">25 / 40 correct &middot; 688 ms avg</div>
+            </div>
+            
+            <div class="card">
+              <div class="card-title">GPT-4o</div>
+              <div class="card-metric">57.5%</div>
+              <div class="card-sub">23 / 40 correct &middot; 991 ms avg</div>
+            </div>
+            
+            <div class="card">
+              <div class="card-title">Qwen2.5-VL-72B</div>
+              <div class="card-metric">42.5%</div>
+              <div class="card-sub">17 / 40 correct &middot; 1260 ms avg</div>
+            </div>
+            </div>
+  <div class="charts">
+    <div class="chart-box"><img src="charts/accuracy_by_perturbation.png" alt="Accuracy by Perturbation"/></div>
+    <div class="chart-box"><img src="charts/accuracy_heatmap_grid.png" alt="Accuracy Heatmap"/></div>
+    <div class="chart-box"><img src="charts/failure_taxonomy.png" alt="Failure Taxonomy"/></div>
+  </div>
+  <div class="filters">
+    <strong>Filter Results:</strong>
+    <select id="fModel"><option value="">All Models</option><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gpt-4o">GPT-4o</option><option value="qwen2.5-vl-72b">Qwen2.5-VL-72B</option></select>
+    <select id="fComp"><option value="">All Complexities</option><option value="simple">Simple</option><option value="medium">Medium</option><option value="complex">Complex</option></select>
+    <select id="fPert"><option value="">All Perturbations</option><option value="clean">Clean</option><option value="mild_scan">Mild Scan</option><option value="heavy_scan">Heavy Scan</option></select>
+    <select id="fTask"><option value="">All Task Types</option><option value="flow_reachability">flow_reachability</option><option value="valve_isolation">valve_isolation</option><option value="crossing_disambiguation">crossing_disambiguation</option><option value="sensor_tag_reading">sensor_tag_reading</option><option value="component_count">component_count</option></select>
+    <select id="fStat"><option value="">All Status</option><option value="fail">Failures Only</option><option value="pass">Passes Only</option></select>
+    <span id="rowCount" class="muted"></span>
+  </div>
+  <table id="evalTable">
+    <thead>
+      <tr>
+        <th>Diagram</th><th>Model / ID</th><th>Task &amp; Regime</th><th>Question</th><th>Ground Truth</th><th>Predicted</th><th>Status / Bucket</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="clean" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="clean" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-203 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="clean" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-103 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="clean" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-103 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-102 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-107 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Do process pipes L-106 and L-113 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-116 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-110 and L-113 physically connect at their intersection (J-04), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Do process pipes L-108 and L-124 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-113 and L-122 physically connect at their intersection (J-05), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-108 and L-125 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the temperature sensor attached to V-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>TT-301</code></td>
+              <td><code>TT-301</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the pressure sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>5.0 bar</code></td>
+              <td><code>5.0 bar</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>105 C</code></td>
+              <td><code>117 C</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">clean_tag_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-201</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the flow sensor attached to V-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>245 L/m</code></td>
+              <td><code>245 L/m</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-202</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-104? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>138 C</code></td>
+              <td><code>138 C</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the flow sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>FT-401</code></td>
+              <td><code>FT-402</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="clean" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">How many instrument sensors (purple circular bubbles on dashed lines) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>2</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="component_count" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">How many CLOSED valves (filled red symbols labeled CLOSED) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>1</code></td>
+              <td><code>0</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">visual_counting_error</span></td>
+            </tr>
+            
+            <tr data-model="gemini-2.5-flash" data-complexity="medium"
+                data-perturbation="clean" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Gemini 2.5 Flash</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>2</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="clean" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="clean" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-203 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="clean" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-103 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="clean" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-104</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-103 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-105</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-102 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-107 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Do process pipes L-106 and L-113 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-116 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-110 and L-113 physically connect at their intersection (J-04), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Do process pipes L-108 and L-124 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-113 and L-122 physically connect at their intersection (J-05), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-108 and L-125 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the temperature sensor attached to V-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>TT-301</code></td>
+              <td><code>TT-302</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">clean_tag_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the pressure sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>5.0 bar</code></td>
+              <td><code>5.0 bar</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>105 C</code></td>
+              <td><code>105 C</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the flow sensor attached to V-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>245 L/m</code></td>
+              <td><code>255 L/m</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-202</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-104? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>138 C</code></td>
+              <td><code>130 C</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the flow sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>FT-401</code></td>
+              <td><code>FT-401</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="clean" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="component_count" data-status="fail">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">How many instrument sensors (purple circular bubbles on dashed lines) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>3</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">visual_counting_error</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">How many CLOSED valves (filled red symbols labeled CLOSED) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>1</code></td>
+              <td><code>1</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="gpt-4o" data-complexity="medium"
+                data-perturbation="clean" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>GPT-4o</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>2</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="clean" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="clean" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-203 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="clean" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-103 to TK-202 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="flow_reachability" data-status="pass">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-102 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="flow_reachability" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">flow_reachability</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">With the valves in their currently shown OPEN/CLOSED states, can process fluid flow from TK-101 to TK-201 following the directional flow arrows? Answer YES or NO.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-103</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="clean" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-201? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-101</code></td>
+              <td><code>V-101</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-103 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-105</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-105</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="clean" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-105</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="valve_isolation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-101 to TK-203? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-103</code></td>
+              <td><code>V-105</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">multi_hop_flow_or_isolation_error</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="valve_isolation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">valve_isolation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Which single currently OPEN valve can be closed to completely block process flow from TK-102 to TK-202? Reply with the valve tag ID only (e.g., V-101).</td>
+              <td><code>V-102</code></td>
+              <td><code>V-102</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-107 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-104 and L-108 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">Do process pipes L-106 and L-113 physically connect at their intersection (J-02), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-105 and L-116 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-110 and L-113 physically connect at their intersection (J-04), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="clean" data-task="crossing_disambiguation" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">Do process pipes L-108 and L-124 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">Do process pipes L-113 and L-122 physically connect at their intersection (J-05), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>YES</code></td>
+              <td><code>NO</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="crossing_disambiguation" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">crossing_disambiguation</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">Do process pipes L-108 and L-125 physically connect at their intersection (T-junction), or does one cross over the other without connecting? Answer YES if they connect, or NO if they do not connect.</td>
+              <td><code>NO</code></td>
+              <td><code>YES</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">crossing_vs_tjunction_confusion</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the temperature sensor attached to V-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>TT-301</code></td>
+              <td><code>TT-302</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">clean_tag_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the pressure sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>5.0 bar</code></td>
+              <td><code>4.5 bar</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-102? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>105 C</code></td>
+              <td><code>105 C</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / mild_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-201</code></td>
+              <td><code>PT-201</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_medium_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_medium_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_medium_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">medium / heavy_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the flow sensor attached to V-101? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>245 L/m</code></td>
+              <td><code>245 L/m</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="clean" data-task="sensor_tag_reading" data-status="pass">
+              <td><a href="tasks/images/pid_complex_clean_01.png" target="_blank"><img src="tasks/images/pid_complex_clean_01.png" class="thumb" loading="lazy" alt="pid_complex_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_clean_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / clean</span></td>
+              <td class="qcol">What is the instrument tag ID of the pressure sensor attached to TK-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>PT-202</code></td>
+              <td><code>PT-202</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="mild_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_complex_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_mild_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / mild_scan</span></td>
+              <td class="qcol">What numerical reading (including units) is displayed for the temperature sensor attached to TK-104? Reply with the reading and unit only (e.g., 4.2 bar).</td>
+              <td><code>138 C</code></td>
+              <td><code>130 C</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="complex"
+                data-perturbation="heavy_scan" data-task="sensor_tag_reading" data-status="fail">
+              <td><a href="tasks/images/pid_complex_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_complex_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_complex_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_complex_heavy_scan_01</span></td>
+              <td><span class="pill">sensor_tag_reading</span><br/><span class="muted">complex / heavy_scan</span></td>
+              <td class="qcol">What is the instrument tag ID of the flow sensor attached to V-103? Reply with the tag ID only (e.g., PT-201).</td>
+              <td><code>FT-401</code></td>
+              <td><code>FT-404</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">scan_degraded_ocr_misread</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="clean" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_clean_01.png" target="_blank"><img src="tasks/images/pid_simple_clean_01.png" class="thumb" loading="lazy" alt="pid_simple_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="mild_scan" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_mild_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_mild_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_mild_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_mild_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / mild_scan</span></td>
+              <td class="qcol">How many instrument sensors (purple circular bubbles on dashed lines) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>2</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="simple"
+                data-perturbation="heavy_scan" data-task="component_count" data-status="pass">
+              <td><a href="tasks/images/pid_simple_heavy_scan_01.png" target="_blank"><img src="tasks/images/pid_simple_heavy_scan_01.png" class="thumb" loading="lazy" alt="pid_simple_heavy_scan_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_simple_heavy_scan_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">simple / heavy_scan</span></td>
+              <td class="qcol">How many CLOSED valves (filled red symbols labeled CLOSED) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>1</code></td>
+              <td><code>1</code></td>
+              <td><span class="badge pass">PASS</span><br/><span class="muted">-</span></td>
+            </tr>
+            
+            <tr data-model="qwen2.5-vl-72b" data-complexity="medium"
+                data-perturbation="clean" data-task="component_count" data-status="fail">
+              <td><a href="tasks/images/pid_medium_clean_01.png" target="_blank"><img src="tasks/images/pid_medium_clean_01.png" class="thumb" loading="lazy" alt="pid_medium_clean_01"/></a></td>
+              <td><strong>Qwen2.5-VL-72B</strong><br/><span class="muted">pid_medium_clean_01</span></td>
+              <td><span class="pill">component_count</span><br/><span class="muted">medium / clean</span></td>
+              <td class="qcol">How many pumps (circular symbols with an internal triangle) are shown in this P&amp;ID schematic? Reply with a single integer.</td>
+              <td><code>2</code></td>
+              <td><code>1</code></td>
+              <td><span class="badge fail">FAIL</span><br/><span class="muted">visual_counting_error</span></td>
+            </tr>
+            
+    </tbody>
+  </table>
+</main>
+<script>
+  const selects = ['fModel','fComp','fPert','fTask','fStat'].map(id => document.getElementById(id));
+  function applyFilters() {
+    const [m, c, p, t, s] = selects.map(el => el.value);
+    const rows = document.querySelectorAll('#evalTable tbody tr');
+    let shown = 0;
+    rows.forEach(tr => {
+      const ok = (!m || tr.dataset.model === m)
+        && (!c || tr.dataset.complexity === c)
+        && (!p || tr.dataset.perturbation === p)
+        && (!t || tr.dataset.task === t)
+        && (!s || tr.dataset.status === s);
+      tr.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    document.getElementById('rowCount').textContent = `Showing ${shown} of ${rows.length} rows`;
+  }
+  selects.forEach(el => el.addEventListener('change', applyFilters));
+  applyFilters();
+</script>
+</body>
+</html>
