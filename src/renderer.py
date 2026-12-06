@@ -440,11 +440,9 @@ def render_pid_diagram(
                     else:
                         lx, ly = mx, my + 0.22
             else:
-                # Multi-segment crossover pipe: label beside vertical leg (pts[2] -> pts[3])
-                lx = pts[2][0] + 0.36
-                ly = (pts[2][1] + pts[3][1]) / 2.0
-                if any(math.hypot(lx - cx, ly - cy) < 0.45 for cx, cy in crossing_points):
-                    ly += 0.42
+                # Multi-segment crossover pipe: label above upper offset lane (open top headroom)
+                lx = (pts[1][0] + pts[2][0]) / 2.0
+                ly = pts[1][1] + 0.20
             ptxt = ax.text(
                 lx,
                 ly,

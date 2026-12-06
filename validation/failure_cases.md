@@ -1,8 +1,8 @@
 # Validation Failure Cases
 
-- **Total Diagrams:** 9 (Passed: 9)
-- **Total Tasks:** 40 (Passed: 40, Rejected: 0)
-- **Blind Text-Only Baseline Accuracy:** 27.5%
+- **Total Diagrams:** 18 (Passed: 18)
+- **Total Tasks:** 90 (Passed: 90, Rejected: 0)
+- **Blind Text-Only Baseline Accuracy:** 12.2%
 - **Overall Gate Status:** PASS
 
 No validation failures detected in the current production dataset run.
