@@ -191,7 +191,11 @@ class GeminiVLMClient(BaseVLMClient):
                     ]
                 }
             ],
-            "generationConfig": {"temperature": 0.0, "maxOutputTokens": 256},
+            "generationConfig": {
+                "temperature": 0.0,
+                "maxOutputTokens": 1024,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
         }
         t0 = time.perf_counter()
         try:
@@ -200,18 +204,20 @@ class GeminiVLMClient(BaseVLMClient):
                 resp.raise_for_status()
                 data = resp.json()
             latency = (time.perf_counter() - t0) * 1000.0
-            text = (
-                data.get("candidates", [{}])[0]
-                .get("content", {})
-                .get("parts", [{}])[0]
-                .get("text", "")
-            )
+            cand = (data.get("candidates") or [{}])[0]
+            parts = cand.get("content", {}).get("parts") or []
+            text = "\n".join(
+                str(p["text"]) for p in parts if isinstance(p, dict) and p.get("text")
+            ).strip()
+            finish_reason = cand.get("finishReason", "UNKNOWN")
+            err = None if text else f"Empty response (finishReason={finish_reason})"
             usage = data.get("usageMetadata", {})
             return ModelResponse(
                 text=text,
                 latency_ms=round(latency, 1),
                 prompt_tokens=int(usage.get("promptTokenCount", 0)),
                 completion_tokens=int(usage.get("candidatesTokenCount", 0)),
+                error=err,
             )
         except Exception as exc:
             latency = (time.perf_counter() - t0) * 1000.0

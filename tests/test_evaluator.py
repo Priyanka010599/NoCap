@@ -180,3 +180,50 @@ def test_gemini_client_uses_header_and_redacts_secret_on_429(tmp_path, monkeypat
     assert cleaned is not None
     assert secret not in cleaned
     assert "tok_abc123" not in cleaned
+
+
+def test_gemini_client_thinking_config_multipart_and_finish_reason(tmp_path, monkeypatch) -> None:
+    """Gemini sends thinkingBudget=0, maxOutputTokens=1024, joins all parts, and logs finishReason."""
+    import json
+    import httpx
+    from PIL import Image
+    from src.model_clients import GeminiVLMClient
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key_123456")
+    img_path = tmp_path / "tiny.png"
+    Image.new("RGB", (16, 16), color=(255, 255, 255)).save(img_path)
+
+    captured_payload = {}
+
+    def ok_handler(request: httpx.Request) -> httpx.Response:
+        captured_payload.update(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "content": {"parts": [{"text": "Part 1"}, {"text": "FINAL ANSWER: YES"}]},
+                        "finishReason": "STOP",
+                    }
+                ]
+            },
+        )
+
+    c1 = GeminiVLMClient({"id": "gemini-2.5-flash", "provider": "gemini"}, transport=httpx.MockTransport(ok_handler))
+    r1 = c1.predict(str(img_path), "Prompt")
+    gc = captured_payload["generationConfig"]
+    assert gc["maxOutputTokens"] == 1024
+    assert gc["thinkingConfig"] == {"thinkingBudget": 0}
+    assert "Part 1" in r1.text and "FINAL ANSWER: YES" in r1.text
+    assert r1.error is None
+
+    def empty_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": []}, "finishReason": "MAX_TOKENS"}]},
+        )
+
+    c2 = GeminiVLMClient({"id": "gemini-2.5-flash", "provider": "gemini"}, transport=httpx.MockTransport(empty_handler))
+    r2 = c2.predict(str(img_path), "Prompt")
+    assert r2.text == ""
+    assert r2.error is not None and "MAX_TOKENS" in r2.error
