@@ -15,6 +15,7 @@ from src.validator import (
     check_bbox_collisions,
     check_image_legibility,
     check_task_leakage,
+    evaluate_blind_text_solver,
     validate_dataset,
 )
 
@@ -78,3 +79,55 @@ def test_validator_catches_text_solvable_leaking_prompt(tmp_path: Path) -> None:
     assert not report.passed
     assert report.rejected_tasks == 1
     assert len(valid_tasks) == 0
+
+
+def test_stronger_blind_solver_below_threshold_on_1800_tasks() -> None:
+    """Over 1,800 tasks (3x3x40x5), stronger blind solver <= 35% overall and <= majority+5pp per group."""
+    cfg = load_config("config.yaml")
+    tasks = []
+    idx = 0
+    for c_cfg in cfg["generation"]["complexity_levels"]:
+        for p_cfg in cfg["generation"]["perturbation_levels"]:
+            for s in range(40):
+                idx += 1
+                seed = 10000 + idx * 31
+                g = build_pid_graph(
+                    diagram_id=f"blind_{c_cfg['name']}_{p_cfg['name']}_{s:02d}",
+                    seed=seed,
+                    complexity_cfg=c_cfg,
+                    perturbation=p_cfg["name"],
+                )
+                g.image_path = f"outputs/tasks/images/{g.diagram_id}.png"
+                tasks.extend(generate_tasks_for_graph(g, max_tasks=5))
+
+    assert len(tasks) == 1800
+    overall_acc, per_group = evaluate_blind_text_solver(tasks)
+    assert overall_acc <= 0.35, f"Stronger blind solver accuracy {overall_acc:.2%} > 35%"
+
+    for group_key, stats in per_group.items():
+        diff = stats["solver_accuracy"] - stats["majority_rate"]
+        assert diff <= 0.05 + 1e-9, (
+            f"Group {group_key} blind accuracy {stats['solver_accuracy']:.2%} exceeds "
+            f"majority rate {stats['majority_rate']:.2%} by {diff:.2%} (>5pp)"
+        )
+
+
+def test_component_count_varies_across_50_seeds_per_complexity() -> None:
+    """For each complexity level, component_count takes >= 3 distinct values across 50 seeds."""
+    cfg = load_config("config.yaml")
+    for c_cfg in cfg["generation"]["complexity_levels"]:
+        counts: set[str] = set()
+        for s in range(50):
+            g = build_pid_graph(
+                diagram_id=f"cnt_{c_cfg['name']}_{s:02d}",
+                seed=20000 + s * 17,
+                complexity_cfg=c_cfg,
+                perturbation="clean",
+            )
+            g.image_path = f"outputs/tasks/images/{g.diagram_id}.png"
+            for t in generate_tasks_for_graph(g, max_tasks=5):
+                if t.task_type == "component_count":
+                    counts.add(t.ground_truth)
+        assert len(counts) >= 3, (
+            f"Complexity {c_cfg['name']} component_count only had {len(counts)} distinct values: {counts}"
+        )

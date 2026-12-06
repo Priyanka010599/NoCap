@@ -137,7 +137,7 @@ def generate_tasks_for_graph(
             question=(
                 f"Which single currently OPEN valve can be closed to completely block "
                 f"process flow from {src} to {dst}? Reply with the valve tag ID only "
-                f"(e.g., V-101)."
+                f"(format: V-9XX)."
             ),
             answer_type="tag_id",
             ground_truth=cuts[0],
@@ -218,8 +218,9 @@ def generate_tasks_for_graph(
                 task_type="crossing_disambiguation",
                 question=(
                     f"Do process pipes {pa} and {pb} physically connect at their "
-                    f"intersection ({tj.id}), or does one cross over the other without "
-                    f"connecting? Answer YES if they connect, or NO if they do not connect."
+                    f"intersection (T-junction), or does one cross over the other "
+                    f"without connecting? Answer YES if they connect, or NO if they "
+                    f"do not connect."
                 ),
                 answer_type="yes_no",
                 ground_truth="YES",
@@ -241,7 +242,7 @@ def generate_tasks_for_graph(
                 question=(
                     f"What numerical reading (including units) is displayed for the "
                     f"{sensor.subtype} sensor attached to {sensor.attached_to}? "
-                    f"Reply with the reading and unit only (e.g., 4.2 bar)."
+                    f"Reply with the reading and unit only (format: 0.0 bar)."
                 ),
                 answer_type="reading",
                 ground_truth=sensor.reading,
@@ -254,7 +255,7 @@ def generate_tasks_for_graph(
                 question=(
                     f"What is the instrument tag ID of the {sensor.subtype} sensor "
                     f"attached to {sensor.attached_to}? Reply with the tag ID only "
-                    f"(e.g., PT-201)."
+                    f"(format: XX-999)."
                 ),
                 answer_type="tag_id",
                 ground_truth=sensor.id,

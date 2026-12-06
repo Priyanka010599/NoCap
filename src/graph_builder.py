@@ -112,18 +112,18 @@ def build_pid_graph(
     edges: list[EdgeSpec] = []
     crossings: list[CrossingSpec] = []
 
-    # Counters for realistic ISA-5.1 style P&ID tags
+    # Seeded starting offsets per diagram so tag IDs cannot be guessed without the image
     counters = {
-        "tank": 101,
-        "sink": 201,
-        "pump": 101,
-        "valve": 101,
-        "heat_exchanger": 101,
-        "tjunction": 1,
-        "PT": 201,
-        "TT": 301,
-        "FT": 401,
-        "pipe": 101,
+        "tank": 100 + rng.randint(1, 79),
+        "sink": 200 + rng.randint(1, 79),
+        "pump": 100 + rng.randint(1, 79),
+        "valve": 100 + rng.randint(1, 79),
+        "heat_exchanger": 100 + rng.randint(1, 79),
+        "tjunction": 10 + rng.randint(1, 69),
+        "PT": 200 + rng.randint(1, 79),
+        "TT": 300 + rng.randint(1, 79),
+        "FT": 400 + rng.randint(1, 79),
+        "pipe": 100 + rng.randint(1, 69),
     }
 
     def next_tag(prefix: str, key: str) -> str:
@@ -279,9 +279,10 @@ def build_pid_graph(
             grid_nodes[(r, c)] = node
             nodes.append(node)
 
-    # Set ~30% of valves (at least 1, at most len-1) to CLOSED so isolation/flow tasks are non-trivial
+    # Vary closed-valve count per diagram (seeded range) so component_count is non-constant
     if len(valve_nodes) >= 2:
-        num_closed = max(1, min(len(valve_nodes) - 1, round(len(valve_nodes) * 0.35)))
+        max_closed = max(1, min(len(valve_nodes) - 1, round(len(valve_nodes) * 0.65)))
+        num_closed = rng.randint(0, max_closed)
         closed_candidates = list(valve_nodes)
         rng.shuffle(closed_candidates)
         for v in closed_candidates[:num_closed]:
@@ -436,7 +437,7 @@ def build_pid_graph(
             crossing_idx += 1
             used_crossing_cols.add(c)
 
-    # 4. Attach sensors above selected non-junction interior/equipment nodes
+    # 4. Attach sensors above selected non-junction interior/equipment nodes (seeded count variation)
     sensor_hosts = [
         n
         for n in nodes
@@ -444,12 +445,15 @@ def build_pid_graph(
         and n.col < cols - 1
     ]
     rng.shuffle(sensor_hosts)
+    min_sensors = max(1, target_sensors - 1)
+    max_sensors = min(len(sensor_hosts), target_sensors + 1)
+    actual_sensors = rng.randint(min_sensors, max(min_sensors, max_sensors)) if sensor_hosts else 0
     sensor_types = [
         ("PT", "pressure", lambda r: f"{r.uniform(1.5, 9.5):.1f} bar"),
         ("TT", "temperature", lambda r: f"{r.randint(35, 145)} C"),
         ("FT", "flow", lambda r: f"{r.randint(40, 260)} L/m"),
     ]
-    for i, host in enumerate(sensor_hosts[:target_sensors]):
+    for i, host in enumerate(sensor_hosts[:actual_sensors]):
         prefix, subtype, gen_val = sensor_types[i % len(sensor_types)]
         tag = next_tag(prefix, prefix)
         reading = gen_val(rng)

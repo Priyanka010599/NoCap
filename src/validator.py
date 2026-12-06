@@ -275,22 +275,117 @@ def check_image_legibility(
     return issues
 
 
-def blind_text_guess(task: TaskItem) -> str:
-    """Deterministic text-only baseline solver that NEVER inspects the image."""
+def fit_majority_priors(tasks: list[TaskItem]) -> dict[tuple[str, str], str]:
+    """Learn the majority-class ground truth per (task_type, answer_type) group."""
+    from collections import Counter, defaultdict
+
+    buckets: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    for t in tasks:
+        buckets[(t.task_type, t.answer_type)][t.ground_truth.strip().upper()] += 1
+    return {
+        key: cnt.most_common(1)[0][0]
+        for key, cnt in buckets.items()
+        if cnt
+    }
+
+
+def blind_text_guess(
+    task: TaskItem,
+    majority_priors: dict[tuple[str, str], str] | None = None,
+) -> str:
+    """Stronger text-only heuristic + learned majority-prior solver (zero image access)."""
     q = task.question
-    if task.answer_type == "yes_no":
-        # Naive majority prior
-        return "YES"
-    if task.answer_type == "integer":
-        return "2"
+    key = (task.task_type, task.answer_type)
+    prior = majority_priors.get(key) if majority_priors else None
+
+    # Heuristic 1: crossing_disambiguation — if a junction ID (J-xx) leaked into prompt => YES
+    if task.task_type == "crossing_disambiguation" and task.answer_type == "yes_no":
+        if re.search(r"\bJ-\d{2,3}\b", q):
+            return "YES"
+        return prior or "YES"
+
+    # Heuristic 2: sensor tag — try default starting ID by subtype if present, else example/prior
+    if task.task_type == "sensor_tag_reading" and task.answer_type == "tag_id":
+        q_low = q.lower()
+        if "pressure" in q_low:
+            return prior or "PT-201"
+        if "temperature" in q_low:
+            return prior or "TT-301"
+        if "flow" in q_low:
+            return prior or "FT-401"
+
+    # Heuristic 3: tag_id — exploit example ID in "(e.g., V-101)" if it looks like a real tag
     if task.answer_type == "tag_id":
-        # Try to cheat by picking a tag mentioned in the question (excluding example "(e.g., ...)")
-        q_clean = re.sub(r"\(e\.g\.,[^)]+\)", "", q)
+        m_ex = re.search(r"\(e\.g\.,\s*([A-Z]{1,3}-\d{3})\)", q)
+        if m_ex:
+            return m_ex.group(1).upper()
+        if prior:
+            return prior
+        q_clean = re.sub(r"\((?:e\.g\.|format)[^)]+\)", "", q)
         matches = re.findall(r"\b(?:V|PT|TT|FT|P|HX|TK)-\d{3}\b", q_clean)
         return matches[-1] if matches else "V-101"
+
+    if task.answer_type == "yes_no":
+        return prior or "YES"
+    if task.answer_type == "integer":
+        return prior or "2"
     if task.answer_type == "reading":
-        return "5.0 bar"
-    return ""
+        return prior or "5.0 bar"
+    return prior or ""
+
+
+def evaluate_blind_text_solver(
+    tasks: list[TaskItem],
+) -> tuple[float, dict[tuple[str, str], dict[str, float]]]:
+    """Evaluate stronger blind solver using leave-one-out per-group majority priors."""
+    from collections import Counter, defaultdict
+
+    group_counts: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    group_totals: dict[tuple[str, str], int] = defaultdict(int)
+    for t in tasks:
+        key = (t.task_type, t.answer_type)
+        group_counts[key][t.ground_truth.strip().upper()] += 1
+        group_totals[key] += 1
+
+    group_hits: dict[tuple[str, str], int] = defaultdict(int)
+    total_hits = 0
+
+    for t in tasks:
+        key = (t.task_type, t.answer_type)
+        # Leave-one-out majority prior so small datasets aren't trivially self-memorized
+        cnt = group_counts[key]
+        gt_norm = t.ground_truth.strip().upper()
+        priors: dict[tuple[str, str], str] = {}
+        if group_totals[key] > 1:
+            best_label = None
+            best_n = -1
+            for lbl, n in cnt.items():
+                eff = n - (1 if lbl == gt_norm else 0)
+                if eff > best_n:
+                    best_n = eff
+                    best_label = lbl
+            if best_label is not None:
+                priors[key] = best_label
+        elif cnt:
+            priors[key] = cnt.most_common(1)[0][0]
+
+        guess = blind_text_guess(t, majority_priors=priors).strip().upper()
+        accepted = {a.strip().upper() for a in (t.acceptable_answers or [t.ground_truth])}
+        if guess in accepted:
+            group_hits[key] += 1
+            total_hits += 1
+
+    overall = (total_hits / len(tasks)) if tasks else 0.0
+    per_group: dict[tuple[str, str], dict[str, float]] = {}
+    for key, n_tot in group_totals.items():
+        maj_rate = group_counts[key].most_common(1)[0][1] / n_tot if n_tot else 0.0
+        solver_acc = group_hits[key] / n_tot if n_tot else 0.0
+        per_group[key] = {
+            "count": float(n_tot),
+            "majority_rate": round(maj_rate, 4),
+            "solver_accuracy": round(solver_acc, 4),
+        }
+    return overall, per_group
 
 
 def check_task_leakage(task: TaskItem) -> list[ValidationIssue]:
@@ -416,12 +511,7 @@ def validate_dataset(
             gate_counts["blind_text_filter"]["passed"] += 1
             valid_tasks.append(t)
 
-            guess = blind_text_guess(t).strip().upper()
-            accepted = {a.strip().upper() for a in t.acceptable_answers}
-            if guess in accepted:
-                blind_hits += 1
-
-    blind_acc = (blind_hits / len(valid_tasks)) if valid_tasks else 0.0
+    blind_acc, _ = evaluate_blind_text_solver(valid_tasks)
     if valid_tasks and blind_acc > blind_max_acc:
         all_issues.append(
             ValidationIssue(

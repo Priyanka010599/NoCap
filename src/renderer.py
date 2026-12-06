@@ -357,7 +357,7 @@ def render_pid_diagram(
     title_txt = ax.text(
         0.52,
         max_y - 0.56,
-        f"P&ID SCHEMATIC  |  ID: {graph.diagram_id}  |  COMPLEXITY: {graph.complexity.upper()}",
+        "PROCESS PIPING & INSTRUMENTATION DIAGRAM (P&ID)  |  REV A",
         fontsize=8.5,
         fontweight="bold",
         fontfamily="monospace",
