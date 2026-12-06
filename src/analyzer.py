@@ -26,6 +26,9 @@ TASK_ORDER = [
 ]
 
 
+MOCK_BANNER_TEXT = "SIMULATED RESULTS — mock model, not real VLM output"
+
+
 def _acc(items: list[EvalResult]) -> float:
     return (sum(1 for r in items if r.is_correct) / len(items)) if items else 0.0
 
@@ -87,6 +90,17 @@ def compute_metrics(results: list[EvalResult]) -> dict[str, Any]:
         fb = Counter(r.failure_bucket for r in m_res if not r.is_correct and r.failure_bucket)
         failure_buckets[m] = dict(sorted(fb.items(), key=lambda kv: -kv[1]))
 
+    by_task_perturbation: dict[str, dict[str, float]] = {
+        t: {
+            p: round(
+                _acc([r for r in results if r.task_type == t and r.perturbation == p]),
+                4,
+            )
+            for p in PERTURBATION_ORDER
+        }
+        for t in TASK_ORDER
+    }
+
     return {
         "models": models,
         "display_map": display_map,
@@ -94,9 +108,65 @@ def compute_metrics(results: list[EvalResult]) -> dict[str, Any]:
         "by_complexity": by_complexity,
         "by_perturbation": by_perturbation,
         "by_task_type": by_task_type,
+        "by_task_perturbation": by_task_perturbation,
         "grid_2d": grid_2d,
         "failure_buckets": failure_buckets,
     }
+
+
+def generate_diagnostic_insights(metrics: dict[str, Any]) -> list[str]:
+    """Compute data-driven diagnostic insights directly from evaluation metrics."""
+    models = metrics["models"]
+    display_map = metrics["display_map"]
+    if not models:
+        return ["No evaluation results available."]
+
+    insights: list[str] = []
+
+    # 1. Worst task type per model
+    worst_parts: list[str] = []
+    for m in models:
+        bt = metrics["by_task_type"][m]
+        worst_task, worst_acc = min(bt.items(), key=lambda kv: kv[1])
+        worst_parts.append(f"{display_map[m]}: `{worst_task}` ({worst_acc:.1%})")
+    insights.append(
+        "**Worst Task Type by Model:** " + "; ".join(worst_parts) + "."
+    )
+
+    # 2. Clean -> Heavy Scan degradation per task type
+    btp = metrics.get("by_task_perturbation", {})
+    scan_drops: list[tuple[str, float, float, float]] = []
+    for t in TASK_ORDER:
+        if t in btp:
+            c_acc = btp[t].get("clean", 0.0)
+            h_acc = btp[t].get("heavy_scan", 0.0)
+            scan_drops.append((t, c_acc - h_acc, c_acc, h_acc))
+    if scan_drops:
+        scan_drops.sort(key=lambda x: -x[1])
+        top_t, top_drop, top_c, top_h = scan_drops[0]
+        detail = ", ".join(
+            f"`{t}` ({c:.1%} -> {h:.1%}, {d:+.1%})" for t, d, c, h in scan_drops
+        )
+        insights.append(
+            f"**Clean → Heavy Scan Degradation:** Largest drop on `{top_t}` "
+            f"({top_c:.1%} -> {top_h:.1%}, {top_drop:+.1%}). Breakdown: {detail}."
+        )
+
+    # 3. Simple -> Complex drop per model
+    comp_parts: list[str] = []
+    for m in models:
+        bc = metrics["by_complexity"][m]
+        s_acc = bc.get("simple", 0.0)
+        c_acc = bc.get("complex", 0.0)
+        drop = s_acc - c_acc
+        comp_parts.append(
+            f"{display_map[m]} ({s_acc:.1%} -> {c_acc:.1%}, {drop:+.1%})"
+        )
+    insights.append(
+        "**Simple → Complex Scaling Drop:** " + "; ".join(comp_parts) + "."
+    )
+
+    return insights
 
 
 def _plot_accuracy_by_perturbation(metrics: dict[str, Any], out_path: Path) -> None:
@@ -240,6 +310,13 @@ def _write_findings_markdown(
     lines = [
         "# Visual Task Factory — P&ID Evaluation Findings Report",
         "",
+    ]
+    if mode == "mock":
+        lines += [
+            f"> [!WARNING]\n> **{MOCK_BANNER_TEXT}**",
+            "",
+        ]
+    lines += [
         f"> **Evaluation Mode:** `{mode}` | **Models Evaluated:** {len(models)}",
         "",
         "## 1. Executive Summary",
@@ -282,13 +359,12 @@ def _write_findings_markdown(
             f"{bp['clean']:.1%} | {bp['mild_scan']:.1%} | {bp['heavy_scan']:.1%} |"
         )
 
+    insights = generate_diagnostic_insights(metrics)
     lines += [
         "",
         "## 4. Key Diagnostic Insights",
         "",
-        "1. **Bridge Crossing vs. T-Junction Confusion:** `crossing_disambiguation` consistently exhibits the steepest error rate across models, confirming that VLMs conflate orthogonal semicircular bridge hops with solid-dot connected T-junctions.",
-        "2. **Scan Degradation Amplifies OCR Failures:** Moving from `clean` to `heavy_scan` (skew + Gaussian noise + vignette + JPEG compression) degrades small-font sensor tag/reading extraction (`PT-xxx`, `TT-xxx`, `FT-xxx`) more sharply than coarse counting tasks.",
-        "3. **Multi-Hop Topological Isolation Drops with Grid Depth:** Increasing schematic complexity (`simple` -> `complex`) reduces single-valve cut accuracy (`valve_isolation`) as models lose track of parallel bypasses and closed-valve states.",
+    ] + [f"{idx}. {text}" for idx, text in enumerate(insights, start=1)] + [
         "",
         "## 5. Visual Charts",
         "",
@@ -389,6 +465,7 @@ def _write_html_report(
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }}
   .badge.pass {{ background: #dcfce7; color: #166534; }}
   .badge.fail {{ background: #fee2e2; color: #991b1b; }}
+  .mock-banner {{ background: #fef3c7; border: 2px solid #d97706; color: #92400e; padding: 12px 18px; border-radius: 8px; font-weight: 700; margin-bottom: 18px; text-align: center; }}
 </style>
 </head>
 <body>
@@ -397,6 +474,7 @@ def _write_html_report(
   <p>Innodata Frontier AI Hackathon (Track 2) &middot; Mode: {html.escape(mode)} &middot; Total Evaluations: {len(results)}</p>
 </header>
 <main>
+  {f'<div class="mock-banner">{html.escape(MOCK_BANNER_TEXT)}</div>' if mode == "mock" else ''}
   <div class="cards">{''.join(cards_html)}</div>
   <div class="charts">
     <div class="chart-box"><img src="charts/accuracy_by_perturbation.png" alt="Accuracy by Perturbation"/></div>

@@ -26,6 +26,7 @@ Copy-Item .env.example .env
 .venv\Scripts\python.exe -m pytest -v
 
 # Execute complete Generate -> Validate -> Evaluate -> Analyze pipeline (offline deterministic mock)
+# Note: --mock profiles are hand-set for offline pipeline verification, not measured VLM benchmarks.
 .venv\Scripts\python.exe -m src.cli run-all --mock
 
 # Or run live against configured VLM APIs

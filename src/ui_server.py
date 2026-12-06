@@ -176,6 +176,9 @@ HTML_PAGE = """<!DOCTYPE html>
 <main>
   <!-- TAB 1: DASHBOARD -->
   <section id="tab-dashboard">
+    <div id="mockBanner" class="panel hidden" style="background: rgba(245,158,11,0.16); border: 2px solid #f59e0b; color: #fde68a; font-weight: 700; text-align: center;">
+      SIMULATED RESULTS &mdash; mock model, not real VLM output
+    </div>
     <div class="panel">
       <div class="row">
         <label>Master Seed
@@ -311,6 +314,8 @@ function renderDashboard() {
   const cards = document.getElementById('kpiCards');
   const charts = document.getElementById('chartsGrid');
   const fModel = document.getElementById('fModel');
+  const banner = document.getElementById('mockBanner');
+  if (banner) banner.classList.toggle('hidden', STATE.mode !== 'mock');
 
   cards.innerHTML = '';
   if (STATE.validation) {

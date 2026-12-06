@@ -74,3 +74,69 @@ def test_failure_taxonomy_bucketing() -> None:
 
     t_api = _make_task("component_count", "integer", "2")
     assert classify_failure(t_api, "", error="Timeout") == "api_or_format_error"
+
+
+def test_analyzer_insights_are_data_driven_and_mock_banner_present(tmp_path) -> None:
+    """Analyzer produces distinct insights for different result sets and shows mock banner."""
+    import json
+    from src.analyzer import MOCK_BANNER_TEXT, analyze_results
+    from src.schemas import EvalResult
+
+    def _run_case(tag: str, fail_task_type: str, mode: str) -> tuple[str, str]:
+        case_dir = tmp_path / tag
+        case_dir.mkdir(parents=True, exist_ok=True)
+        tasks = [
+            _make_task(tt, "yes_no", "YES", perturbation=pert).model_copy(
+                update={"task_id": f"{tt}_{pert}", "complexity": comp}
+            )
+            for tt in [
+                "flow_reachability",
+                "valve_isolation",
+                "crossing_disambiguation",
+                "sensor_tag_reading",
+                "component_count",
+            ]
+            for pert in ["clean", "heavy_scan"]
+            for comp in ["simple", "complex"]
+        ]
+        ds_path = case_dir / "dataset.jsonl"
+        ds_path.write_text("\n".join(t.model_dump_json() for t in tasks) + "\n", encoding="utf-8")
+
+        evals = [
+            EvalResult(
+                task_id=t.task_id,
+                diagram_id=t.diagram_id,
+                model_id="m1",
+                model_display_name="Model One",
+                task_type=t.task_type,
+                complexity=t.complexity,
+                perturbation=t.perturbation,
+                ground_truth="YES",
+                raw_response="FINAL ANSWER: YES",
+                parsed_answer="NO" if t.task_type == fail_task_type else "YES",
+                is_correct=(t.task_type != fail_task_type),
+                failure_bucket="err" if t.task_type == fail_task_type else None,
+            )
+            for t in tasks
+        ]
+        ev_path = case_dir / "eval_results.json"
+        ev_path.write_text(
+            json.dumps({"mode": mode, "results": [e.model_dump() for e in evals]}),
+            encoding="utf-8",
+        )
+        md_path = case_dir / "findings.md"
+        html_path = case_dir / "report.html"
+        analyze_results(ev_path, ds_path, case_dir / "charts", md_path, html_path)
+        return md_path.read_text(encoding="utf-8"), html_path.read_text(encoding="utf-8")
+
+    md_a, html_a = _run_case("case_a", "component_count", "mock")
+    md_b, html_b = _run_case("case_b", "flow_reachability", "live")
+
+    assert "`component_count` (0.0%)" in md_a
+    assert "`flow_reachability` (0.0%)" in md_b
+    assert md_a != md_b
+
+    assert MOCK_BANNER_TEXT in md_a
+    assert MOCK_BANNER_TEXT in html_a
+    assert MOCK_BANNER_TEXT not in md_b
+    assert MOCK_BANNER_TEXT not in html_b

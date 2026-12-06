@@ -65,4 +65,4 @@ Every generated diagram and task must pass 5 automated gates in `src/validator.p
 ## 5. Model Choices & Evaluation Design
 - **Model Registry (`config.yaml`):** Compares three distinct VLM tiers — **Gemini 2.5 Flash** (fast proprietary frontier), **GPT-4o** (balanced proprietary frontier), and **Qwen2.5-VL-72B** (strong open-weights VLM via OpenRouter).
 - **Deterministic Prompting & Grading:** Temperature `0.0`, standardized `FINAL ANSWER: <value>` protocol, regex/unit normalization (e.g., `82 °C` == `82 C`), and multi-answer cut-set support for `valve_isolation`.
-- **Offline Reproducibility (`--mock`):** Seeded `MockVLMClient` reproduces realistic model-tier and perturbation-dependent failure profiles so judges can verify the full pipeline, charts, and HTML inspector offline in seconds without API keys.
+- **Offline Reproducibility (`--mock`):** Seeded `MockVLMClient` uses hand-set simulation profiles (not measured VLM benchmarks) so judges can verify the full pipeline, charts, and HTML inspector offline in seconds without API keys.
