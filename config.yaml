@@ -15,7 +15,7 @@ generation:
   complexity_levels:
     - name: "simple"
       rows: 2
-      cols: 4
+      cols: 5
       num_pumps: 1
       num_valves: 2
       num_heat_exchangers: 1
@@ -24,7 +24,7 @@ generation:
       force_tjunctions: 1
     - name: "medium"
       rows: 3
-      cols: 5
+      cols: 6
       num_pumps: 2
       num_valves: 4
       num_heat_exchangers: 1
@@ -35,7 +35,7 @@ generation:
       rows: 4
       cols: 6
       num_pumps: 3
-      num_valves: 6
+      num_valves: 5
       num_heat_exchangers: 2
       num_sensors: 4
       force_crossings: 3

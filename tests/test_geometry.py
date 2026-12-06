@@ -118,3 +118,36 @@ def test_zero_bbox_collisions_and_valid_connectivity(
     # Verify explicit bridge crossings and T-junctions exist
     assert len(graph.crossings) >= 1, "Expected at least one non-connecting bridge crossing."
     assert any(n.kind == "tjunction" for n in graph.nodes), "Expected at least one T-junction."
+
+
+def test_config_component_targets_honored_over_50_seeds() -> None:
+    """For every complexity level over 50 seeds, num_pumps and num_heat_exchangers meet config."""
+    cfg = load_config("config.yaml")
+    for c_cfg in cfg["generation"]["complexity_levels"]:
+        for s in range(50):
+            g = build_pid_graph(
+                diagram_id=f"cfg_{c_cfg['name']}_{s:02d}",
+                seed=30000 + s * 13,
+                complexity_cfg=c_cfg,
+                perturbation="clean",
+            )
+            assert g.metadata["num_pumps"] >= int(c_cfg["num_pumps"])
+            assert g.metadata["num_heat_exchangers"] >= int(c_cfg["num_heat_exchangers"])
+            assert g.metadata["num_valves"] >= int(c_cfg["num_valves"])
+
+
+def test_infeasible_config_raises_value_error() -> None:
+    """Grid too small for requested components raises ValueError instead of silently dropping."""
+    bad_cfg = {
+        "name": "simple",
+        "rows": 2,
+        "cols": 3,  # only 2 interior cells
+        "num_pumps": 2,
+        "num_valves": 2,
+        "num_heat_exchangers": 1,
+        "num_sensors": 1,
+        "force_crossings": 0,
+        "force_tjunctions": 1,
+    }
+    with pytest.raises(ValueError, match="Infeasible"):
+        build_pid_graph("bad_01", seed=1, complexity_cfg=bad_cfg, perturbation="clean")

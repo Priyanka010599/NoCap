@@ -142,9 +142,22 @@ def build_pid_graph(
     target_crossings = int(complexity_cfg.get("force_crossings", 1))
     target_sensors = int(complexity_cfg.get("num_sensors", 2))
 
+    required_cells = (2 * target_tjunctions) + target_pumps + target_hx + target_valves
+    if required_cells > len(interior_cells):
+        raise ValueError(
+            f"Infeasible complexity config '{complexity}': requires {required_cells} interior cells "
+            f"(2*{target_tjunctions} tjunctions + {target_pumps} pumps + {target_hx} HX + "
+            f"{target_valves} valves), but {rows}x{cols} grid only has {len(interior_cells)} interior cells."
+        )
+    if target_tjunctions > max(0, cols - 2):
+        raise ValueError(
+            f"Infeasible complexity config '{complexity}': force_tjunctions={target_tjunctions} "
+            f"exceeds available interior columns ({max(0, cols - 2)})."
+        )
+
     cell_roles: dict[tuple[int, int], str] = {}
 
-    # Reserve column pairs for T-junctions (vertical connections between adjacent rows)
+    # 1. Reserve column pairs for required T-junctions (vertical connections between adjacent rows)
     tjunction_pairs: list[tuple[tuple[int, int], tuple[int, int]]] = []
     candidate_t_cols = list(range(1, cols - 1))
     rng.shuffle(candidate_t_cols)
@@ -161,28 +174,40 @@ def build_pid_graph(
             cell_roles[(r_top, c)] = "tjunction"
             cell_roles[(r_bot, c)] = "tjunction"
 
+    if len(tjunction_pairs) < target_tjunctions:
+        raise ValueError(
+            f"Could not place {target_tjunctions} T-junction pairs in {rows}x{cols} grid."
+        )
+
     remaining_cells = [cell for cell in interior_cells if cell not in cell_roles]
 
     def assign_role(role: str, count: int) -> None:
-        assigned = 0
-        while assigned < count and remaining_cells:
+        if count > len(remaining_cells):
+            raise ValueError(
+                f"Infeasible config '{complexity}': cannot place {count} '{role}' nodes "
+                f"with only {len(remaining_cells)} interior cells remaining."
+            )
+        for _ in range(count):
             cell = remaining_cells.pop(0)
             cell_roles[cell] = role
-            assigned += 1
 
-    # Guarantee at least one valve per row when possible
+    # 2. Assign required equipment FIRST: pumps, heat exchangers, then minimum valves (spreading across rows)
+    assign_role("pump", target_pumps)
+    assign_role("heat_exchanger", target_hx)
+
+    valves_left = target_valves
     for r in range(rows):
+        if valves_left <= 0:
+            break
         row_avail = [cell for cell in remaining_cells if cell[0] == r]
-        if row_avail and target_valves > 0:
+        if row_avail:
             chosen = row_avail[0]
             remaining_cells.remove(chosen)
             cell_roles[chosen] = "valve"
-            target_valves -= 1
+            valves_left -= 1
+    assign_role("valve", valves_left)
 
-    assign_role("pump", target_pumps)
-    assign_role("heat_exchanger", target_hx)
-    assign_role("valve", target_valves)
-    # Fill any leftover interior cells with valves or pumps
+    # 3. Fill any leftover optional interior cells with valves or pumps
     while remaining_cells:
         cell = remaining_cells.pop(0)
         cell_roles[cell] = rng.choice(["valve", "pump"])
