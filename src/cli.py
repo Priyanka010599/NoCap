@@ -42,6 +42,7 @@ def cmd_generate(
     tasks_per_diagram = int(gen_cfg["tasks_per_diagram"])
     img_w = int(gen_cfg["image_width"])
     img_h = int(gen_cfg["image_height"])
+    dpi = int(gen_cfg.get("dpi", 140))
 
     n_cells = len(gen_cfg["complexity_levels"]) * len(gen_cfg["perturbation_levels"])
     if num_tasks_override is not None and num_tasks_override > 0:
@@ -68,7 +69,7 @@ def cmd_generate(
                     image_height=img_h,
                 )
                 img_path = images_dir / f"{diagram_id}.png"
-                graph = render_pid_diagram(graph, p_cfg, img_path)
+                graph = render_pid_diagram(graph, p_cfg, img_path, dpi=dpi)
                 graphs.append(graph)
                 cell_tasks.extend(
                     generate_tasks_for_graph(graph, max_tasks=tasks_per_diagram)
@@ -159,6 +160,8 @@ def cmd_evaluate(
         model_configs=model_configs,
         mock=mock,
         timeout=float(eval_cfg.get("timeout_seconds", 45.0)),
+        max_retries=int(eval_cfg.get("max_retries", 2)),
+        temperature=float(eval_cfg.get("temperature", 0.0)),
         output_path=cfg["paths"]["eval_results_file"],
     )
     n_ok = sum(1 for r in results if r.is_correct)

@@ -557,7 +557,9 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
                     )
                     with tempfile.TemporaryDirectory() as td:
                         img_path = Path(td) / f"{diagram_id}.png"
-                        g = render_pid_diagram(g, p_cfg, img_path)
+                        g = render_pid_diagram(
+                            g, p_cfg, img_path, dpi=int(cfg["generation"].get("dpi", 140))
+                        )
                         img_b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
                     tasks = generate_tasks_for_graph(g, max_tasks=5)
                     bbox_issues = check_bbox_collisions(g, max_overlap_iou=0.0, min_clearance_px=1.0)
@@ -630,6 +632,8 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
                         model_configs=cfg["evaluation"]["models"],
                         mock=mock,
                         timeout=float(cfg["evaluation"].get("timeout_seconds", 45.0)),
+                        max_retries=int(cfg["evaluation"].get("max_retries", 2)),
+                        temperature=float(cfg["evaluation"].get("temperature", 0.0)),
                         output_path=cfg["paths"]["eval_results_file"],
                     )
                     analyze_results(

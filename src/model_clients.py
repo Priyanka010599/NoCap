@@ -31,12 +31,20 @@ class ModelResponse:
 class BaseVLMClient:
     """Abstract interface for VLM adapters."""
 
-    def __init__(self, model_cfg: dict[str, Any], timeout: float = 45.0) -> None:
+    def __init__(
+        self,
+        model_cfg: dict[str, Any],
+        timeout: float = 45.0,
+        max_retries: int = 2,
+        temperature: float = 0.0,
+    ) -> None:
         self.model_id: str = model_cfg["id"]
         self.display_name: str = model_cfg.get("display_name", self.model_id)
         self.provider: str = model_cfg.get("provider", "mock")
         self.model_cfg = model_cfg
         self.timeout = timeout
+        self.max_retries = max(0, int(max_retries))
+        self.temperature = float(temperature)
 
     def predict(
         self, image_path: str, prompt: str, task: TaskItem | None = None
@@ -152,6 +160,29 @@ def redact_secrets(text: str | None) -> str | None:
     return out
 
 
+def _post_with_retries(
+    client: httpx.Client,
+    url: str,
+    headers: dict[str, str],
+    payload: dict[str, Any],
+    max_retries: int,
+    backoff_base: float = 0.5,
+) -> httpx.Response:
+    """POST with seed-free exponential backoff retries on HTTP 429 and 5xx."""
+    last_resp: httpx.Response | None = None
+    for attempt in range(max_retries + 1):
+        resp = client.post(url, headers=headers, json=payload)
+        if resp.status_code not in (429,) and resp.status_code < 500:
+            resp.raise_for_status()
+            return resp
+        last_resp = resp
+        if attempt < max_retries and backoff_base > 0:
+            time.sleep(backoff_base * (2 ** attempt))
+    assert last_resp is not None
+    last_resp.raise_for_status()
+    return last_resp
+
+
 class GeminiVLMClient(BaseVLMClient):
     """Live Google Gemini API client via REST (httpx)."""
 
@@ -159,11 +190,17 @@ class GeminiVLMClient(BaseVLMClient):
         self,
         model_cfg: dict[str, Any],
         timeout: float = 45.0,
+        max_retries: int = 2,
+        temperature: float = 0.0,
         transport: httpx.BaseTransport | None = None,
+        retry_backoff_base: float = 0.5,
     ) -> None:
-        super().__init__(model_cfg, timeout=timeout)
+        super().__init__(
+            model_cfg, timeout=timeout, max_retries=max_retries, temperature=temperature
+        )
         self.api_key = os.getenv("GEMINI_API_KEY", "").strip()
         self.transport = transport
+        self.retry_backoff_base = retry_backoff_base
 
     def predict(
         self, image_path: str, prompt: str, task: TaskItem | None = None
@@ -192,7 +229,7 @@ class GeminiVLMClient(BaseVLMClient):
                 }
             ],
             "generationConfig": {
-                "temperature": 0.0,
+                "temperature": self.temperature,
                 "maxOutputTokens": 1024,
                 "thinkingConfig": {"thinkingBudget": 0},
             },
@@ -200,8 +237,14 @@ class GeminiVLMClient(BaseVLMClient):
         t0 = time.perf_counter()
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
-                resp = client.post(url, headers=headers, json=payload)
-                resp.raise_for_status()
+                resp = _post_with_retries(
+                    client,
+                    url,
+                    headers,
+                    payload,
+                    max_retries=self.max_retries,
+                    backoff_base=self.retry_backoff_base,
+                )
                 data = resp.json()
             latency = (time.perf_counter() - t0) * 1000.0
             cand = (data.get("candidates") or [{}])[0]
@@ -233,10 +276,16 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
         self,
         model_cfg: dict[str, Any],
         timeout: float = 45.0,
+        max_retries: int = 2,
+        temperature: float = 0.0,
         transport: httpx.BaseTransport | None = None,
+        retry_backoff_base: float = 0.5,
     ) -> None:
-        super().__init__(model_cfg, timeout=timeout)
+        super().__init__(
+            model_cfg, timeout=timeout, max_retries=max_retries, temperature=temperature
+        )
         self.transport = transport
+        self.retry_backoff_base = retry_backoff_base
         if self.provider == "openrouter":
             self.api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
             self.endpoint = "https://openrouter.ai/api/v1/chat/completions"
@@ -262,7 +311,7 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
         }
         payload = {
             "model": self.remote_model,
-            "temperature": 0.0,
+            "temperature": self.temperature,
             "max_tokens": 256,
             "messages": [
                 {
@@ -280,8 +329,14 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
         t0 = time.perf_counter()
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
-                resp = client.post(self.endpoint, headers=headers, json=payload)
-                resp.raise_for_status()
+                resp = _post_with_retries(
+                    client,
+                    self.endpoint,
+                    headers,
+                    payload,
+                    max_retries=self.max_retries,
+                    backoff_base=self.retry_backoff_base,
+                )
                 data = resp.json()
             latency = (time.perf_counter() - t0) * 1000.0
             text = data["choices"][0]["message"]["content"]
@@ -300,12 +355,22 @@ class OpenAICompatibleVLMClient(BaseVLMClient):
 
 
 def build_vlm_client(
-    model_cfg: dict[str, Any], mock: bool = False, timeout: float = 45.0
+    model_cfg: dict[str, Any],
+    mock: bool = False,
+    timeout: float = 45.0,
+    max_retries: int = 2,
+    temperature: float = 0.0,
 ) -> BaseVLMClient:
     """Factory returning the appropriate live or deterministic mock VLM client."""
     if mock:
-        return MockVLMClient(model_cfg, timeout=timeout)
+        return MockVLMClient(
+            model_cfg, timeout=timeout, max_retries=max_retries, temperature=temperature
+        )
     provider = model_cfg.get("provider", "openai")
     if provider == "gemini":
-        return GeminiVLMClient(model_cfg, timeout=timeout)
-    return OpenAICompatibleVLMClient(model_cfg, timeout=timeout)
+        return GeminiVLMClient(
+            model_cfg, timeout=timeout, max_retries=max_retries, temperature=temperature
+        )
+    return OpenAICompatibleVLMClient(
+        model_cfg, timeout=timeout, max_retries=max_retries, temperature=temperature
+    )

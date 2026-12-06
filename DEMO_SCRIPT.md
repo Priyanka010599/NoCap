@@ -24,7 +24,7 @@
 
 ## 2:15 – 3:00 | Visual Inspection of Findings & Failure Taxonomy
 - **Open:**
-  1. `outputs/images/pid_complex_clean_01.png` vs. `outputs/images/pid_complex_heavy_scan_01.png` (highlight bridge jump arcs vs. solid-dot T-junctions, red closed valves, and realistic scan skew/noise).
+  1. `outputs/tasks/images/pid_complex_clean_01.png` vs. `outputs/tasks/images/pid_complex_heavy_scan_01.png` (highlight bridge jump arcs vs. solid-dot T-junctions, red closed valves, and realistic scan skew/noise).
   2. `outputs/charts/accuracy_heatmap_grid.png` and `outputs/charts/failure_taxonomy.png`.
   3. `outputs/report.html` in a browser — filter by `Failures Only` + `crossing_disambiguation` to inspect exact failure cases alongside their rendered P&ID schematics.
 - **Closing:** "Everything is pure Python, deterministic, Windows-safe, and extensible to new schematic domains by swapping `graph_builder.py` and `renderer.py`."

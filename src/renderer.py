@@ -320,12 +320,12 @@ def render_pid_diagram(
     graph: GraphSpec,
     perturb_cfg: dict[str, Any],
     output_path: str | Path,
+    dpi: int = 140,
 ) -> GraphSpec:
     """Render GraphSpec to PNG, populate exact pixel bboxes, and apply scan perturbations."""
     out_path = Path(output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    dpi = 140
     fig_w = graph.image_width / dpi
     fig_h = graph.image_height / dpi
 

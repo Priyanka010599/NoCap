@@ -145,11 +145,11 @@ def generate_tasks_for_graph(
             metadata={"source": src, "target": dst, "all_valid_cuts": cuts},
         )
     else:
-        # Fallback counterfactual isolation check
+        # Fallback counterfactual isolation check ONLY on a currently reachable pair
         open_valves = [n.id for n in graph.nodes if n.kind == "valve" and n.state == "open"]
-        if open_valves and tanks and sinks:
+        if open_valves and reachable_pairs:
+            src, dst = rng.choice(reachable_pairs)
             v = rng.choice(open_valves)
-            src, dst = tanks[0], sinks[0]
             g_mod = g_live.copy()
             if v in g_mod:
                 g_mod.remove_edges_from(list(g_mod.out_edges(v)))
@@ -280,7 +280,8 @@ def generate_tasks_for_graph(
             sum(1 for n in graph.nodes if n.kind == "sensor"),
         ),
     ]
-    mode_name, q_text, cnt = count_modes[graph.seed % len(count_modes)]
+    mode_idx = graph.seed % len(count_modes)
+    mode_name, q_text, cnt = count_modes[mode_idx]
     add_task(
         suffix="component_count",
         task_type="component_count",
@@ -289,5 +290,19 @@ def generate_tasks_for_graph(
         ground_truth=str(cnt),
         metadata={"count_target": mode_name},
     )
+
+    # If any task (e.g., valve_isolation when no reachable path exists) was skipped,
+    # backfill with a distinct component_count target so each diagram still gets max_tasks.
+    if len(tasks) < max_tasks:
+        alt_idx = (mode_idx + 1) % len(count_modes)
+        alt_name, alt_q, alt_cnt = count_modes[alt_idx]
+        add_task(
+            suffix="component_count_alt",
+            task_type="component_count",
+            question=alt_q,
+            answer_type="integer",
+            ground_truth=str(alt_cnt),
+            metadata={"count_target": alt_name},
+        )
 
     return tasks

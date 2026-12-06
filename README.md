@@ -47,7 +47,7 @@ Copy-Item .env.example .env
 
 ## Key Artifacts
 - `outputs/dataset.jsonl` — Validated visual reasoning benchmark tasks with verifiable ground truth.
-- `outputs/images/*.png` — Rendered P&ID schematics across `simple`/`medium`/`complex` × `clean`/`mild_scan`/`heavy_scan`.
+- `outputs/tasks/images/*.png` — Rendered P&ID schematics across `simple`/`medium`/`complex` × `clean`/`mild_scan`/`heavy_scan`.
 - `outputs/eval_results.json` — Raw model responses, parsed answers, grading, latency, and token metrics.
 - `outputs/findings_report.md` — Executive summary, accuracy matrices, and failure taxonomy analysis.
 - `outputs/report.html` — Self-contained interactive visual inspector (filter by model, complexity, perturbation, task type, or failures).

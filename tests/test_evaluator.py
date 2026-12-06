@@ -24,7 +24,7 @@ def _make_task(
         answer_type=answer_type,  # type: ignore[arg-type]
         ground_truth=gt,
         acceptable_answers=acceptable or [gt],
-        image_path="outputs/images/pid_test_01.png",
+        image_path="outputs/tasks/images/pid_test_01.png",
         graph_hash="0123456789abcdef",
     )
 
@@ -64,16 +64,24 @@ def test_parse_and_grade_integer() -> None:
 
 
 def test_failure_taxonomy_bucketing() -> None:
-    t_cross = _make_task("crossing_disambiguation", "yes_no", "NO")
-    assert classify_failure(t_cross, "YES") == "crossing_vs_tjunction_confusion"
+    t_yn_no = _make_task("crossing_disambiguation", "yes_no", "NO")
+    assert classify_failure(t_yn_no, "YES") == "yes_no_false_positive"
 
-    t_ocr_scan = _make_task(
-        "sensor_tag_reading", "reading", "4.2 bar", perturbation="heavy_scan"
-    )
-    assert classify_failure(t_ocr_scan, "4.8 bar") == "scan_degraded_ocr_misread"
+    t_yn_yes = _make_task("flow_reachability", "yes_no", "YES")
+    assert classify_failure(t_yn_yes, "NO") == "yes_no_false_negative"
 
-    t_api = _make_task("component_count", "integer", "2")
-    assert classify_failure(t_api, "", error="Timeout") == "api_or_format_error"
+    t_tag = _make_task("valve_isolation", "tag_id", "V-104")
+    assert classify_failure(t_tag, "V-108") == "tag_wrong_number"
+    assert classify_failure(t_tag, "P-104") == "tag_wrong_family"
+
+    t_read = _make_task("sensor_tag_reading", "reading", "4.2 bar", perturbation="heavy_scan")
+    assert classify_failure(t_read, "4.8 bar") == "reading_wrong_value"
+    assert classify_failure(t_read, "4.2 C") == "reading_wrong_unit"
+
+    t_cnt = _make_task("component_count", "integer", "2")
+    assert classify_failure(t_cnt, "4") == "count_overestimate"
+    assert classify_failure(t_cnt, "1") == "count_underestimate"
+    assert classify_failure(t_cnt, "", error="Timeout") == "api_or_format_error"
 
 
 def test_analyzer_insights_are_data_driven_and_mock_banner_present(tmp_path) -> None:
@@ -227,3 +235,40 @@ def test_gemini_client_thinking_config_multipart_and_finish_reason(tmp_path, mon
     r2 = c2.predict(str(img_path), "Prompt")
     assert r2.text == ""
     assert r2.error is not None and "MAX_TOKENS" in r2.error
+
+
+def test_client_retries_429_and_honors_temperature(tmp_path, monkeypatch) -> None:
+    """Client retries HTTP 429/5xx up to max_retries and passes configured temperature."""
+    import json
+    import httpx
+    from PIL import Image
+    from src.model_clients import GeminiVLMClient
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test_key_retry_99")
+    img_path = tmp_path / "tiny.png"
+    Image.new("RGB", (16, 16), color=(255, 255, 255)).save(img_path)
+
+    attempts = {"n": 0, "temp": None}
+
+    def flaky_handler(request: httpx.Request) -> httpx.Response:
+        attempts["n"] += 1
+        attempts["temp"] = json.loads(request.content.decode("utf-8"))["generationConfig"]["temperature"]
+        if attempts["n"] < 3:
+            return httpx.Response(429, text="rate limited")
+        return httpx.Response(
+            200,
+            json={"candidates": [{"content": {"parts": [{"text": "FINAL ANSWER: YES"}]}, "finishReason": "STOP"}]},
+        )
+
+    client = GeminiVLMClient(
+        {"id": "gemini-2.5-flash", "provider": "gemini"},
+        max_retries=2,
+        temperature=0.25,
+        transport=httpx.MockTransport(flaky_handler),
+        retry_backoff_base=0.0,
+    )
+    resp = client.predict(str(img_path), "Prompt")
+    assert attempts["n"] == 3
+    assert attempts["temp"] == 0.25
+    assert resp.error is None
+    assert "YES" in resp.text

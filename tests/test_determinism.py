@@ -25,8 +25,8 @@ def test_graph_and_tasks_are_byte_identical_for_same_seed(tmp_path: Path) -> Non
     g2 = render_pid_diagram(g2, p_cfg, tmp_path / "run2.png")
 
     # Normalize image_path before comparing task JSON payloads
-    g1.image_path = "outputs/images/det_01.png"
-    g2.image_path = "outputs/images/det_01.png"
+    g1.image_path = "outputs/tasks/images/det_01.png"
+    g2.image_path = "outputs/tasks/images/det_01.png"
 
     t1 = generate_tasks_for_graph(g1, max_tasks=5)
     t2 = generate_tasks_for_graph(g2, max_tasks=5)

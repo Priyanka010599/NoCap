@@ -118,19 +118,46 @@ def grade_answer(parsed_answer: str, task: TaskItem) -> bool:
 def classify_failure(
     task: TaskItem, parsed_answer: str, error: str | None = None
 ) -> str:
-    """Assign an actionable failure-taxonomy bucket for an incorrect prediction."""
+    """Derive failure-taxonomy bucket from the actual error between prediction and ground truth."""
     if error or not parsed_answer:
         return "api_or_format_error"
-    if task.task_type == "crossing_disambiguation":
-        return "crossing_vs_tjunction_confusion"
-    if task.task_type in ("flow_reachability", "valve_isolation"):
-        return "multi_hop_flow_or_isolation_error"
-    if task.task_type == "sensor_tag_reading":
-        if task.perturbation in ("mild_scan", "heavy_scan"):
-            return "scan_degraded_ocr_misread"
-        return "clean_tag_ocr_misread"
-    if task.task_type == "component_count":
-        return "visual_counting_error"
+
+    gt = task.ground_truth.strip()
+    pred = parsed_answer.strip()
+
+    if task.answer_type == "yes_no":
+        p_up = pred.upper()
+        g_up = gt.upper()
+        if p_up not in ("YES", "NO"):
+            return "api_or_format_error"
+        return "yes_no_false_positive" if (g_up == "NO" and p_up == "YES") else "yes_no_false_negative"
+
+    if task.answer_type == "tag_id":
+        m_gt = re.match(r"^([A-Z]+)-(\d+)$", gt.upper())
+        m_pr = re.match(r"^([A-Z]+)-(\d+)$", pred.upper())
+        if not m_pr:
+            return "api_or_format_error"
+        if m_gt and m_gt.group(1) == m_pr.group(1):
+            return "tag_wrong_number"
+        return "tag_wrong_family"
+
+    if task.answer_type == "reading":
+        gt_parts = gt.split(None, 1)
+        pr_parts = pred.split(None, 1)
+        if len(pr_parts) < 2:
+            return "api_or_format_error"
+        if len(gt_parts) == 2 and gt_parts[1].strip().lower() != pr_parts[1].strip().lower():
+            return "reading_wrong_unit"
+        return "reading_wrong_value"
+
+    if task.answer_type == "integer":
+        try:
+            p_int = int(pred)
+            g_int = int(gt)
+        except ValueError:
+            return "api_or_format_error"
+        return "count_overestimate" if p_int > g_int else "count_underestimate"
+
     return "other_reasoning_error"
 
 
@@ -139,11 +166,20 @@ def evaluate_tasks(
     model_configs: list[dict[str, Any]],
     mock: bool = False,
     timeout: float = 45.0,
+    max_retries: int = 2,
+    temperature: float = 0.0,
     output_path: str | Path | None = None,
 ) -> list[EvalResult]:
     """Evaluate all configured models across all tasks and persist eval_results.json."""
     clients: list[BaseVLMClient] = [
-        build_vlm_client(mcfg, mock=mock, timeout=timeout) for mcfg in model_configs
+        build_vlm_client(
+            mcfg,
+            mock=mock,
+            timeout=timeout,
+            max_retries=max_retries,
+            temperature=temperature,
+        )
+        for mcfg in model_configs
     ]
     results: list[EvalResult] = []
 
