@@ -236,13 +236,14 @@ def generate_tasks_for_graph(
     if sensors:
         sensor = rng.choice(sensors)
         if graph.seed % 2 == 0 and sensor.reading:
+            reading_format = {"pressure": "0.0 bar", "temperature": "0 C", "flow": "0 L/m"}[sensor.subtype]
             add_task(
                 suffix="sensor_tag_reading",
                 task_type="sensor_tag_reading",
                 question=(
                     f"What numerical reading (including units) is displayed for the "
                     f"{sensor.subtype} sensor attached to {sensor.attached_to}? "
-                    f"Reply with the reading and unit only (format: 0.0 bar)."
+                    f"Reply with the reading and unit only (format: {reading_format})."
                 ),
                 answer_type="reading",
                 ground_truth=sensor.reading,
