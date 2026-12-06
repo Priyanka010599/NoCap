@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import mimetypes
+import os
 import tempfile
 import threading
 import webbrowser
@@ -500,16 +501,42 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
 
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
 
+        def _parse_json_body(self) -> tuple[dict[str, Any] | None, str | None]:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 0 or length > 1_000_000:
+                    return None, "Invalid Content-Length."
+            except ValueError:
+                return None, "Invalid Content-Length header."
+            if length == 0:
+                return {}, None
+            try:
+                raw = self.rfile.read(length).decode("utf-8")
+                parsed_body = json.loads(raw)
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                return None, f"Malformed JSON body: {exc}"
+            if not isinstance(parsed_body, dict):
+                return None, "Request body must be a JSON object."
+            return parsed_body, None
+
         def do_POST(self) -> None:
             parsed = urlparse(self.path)
-            length = int(self.headers.get("Content-Length", "0"))
-            body = json.loads(self.rfile.read(length).decode("utf-8")) if length > 0 else {}
+            body, body_err = self._parse_json_body()
+            if body_err is not None or body is None:
+                self._send_json({"error": body_err or "Malformed request body."}, status=HTTPStatus.BAD_REQUEST)
+                return
+
             cfg = _load_cfg(config_path)
 
             if parsed.path == "/api/preview":
-                seed = int(body.get("seed", 2026))
-                comp_name = body.get("complexity", "complex")
-                pert_name = body.get("perturbation", "clean")
+                try:
+                    raw_seed = int(body.get("seed", 2026))
+                except (TypeError, ValueError):
+                    self._send_json({"error": "Invalid integer for 'seed'."}, status=HTTPStatus.BAD_REQUEST)
+                    return
+                seed = max(0, min(2_147_483_647, raw_seed))
+                comp_name = str(body.get("complexity", "complex"))
+                pert_name = str(body.get("perturbation", "clean"))
                 c_cfg = next(
                     (c for c in cfg["generation"]["complexity_levels"] if c["name"] == comp_name),
                     cfg["generation"]["complexity_levels"][0],
@@ -519,21 +546,22 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
                     cfg["generation"]["perturbation_levels"][0],
                 )
                 diagram_id = f"preview_{comp_name}_{pert_name}_{seed}"
-                g = build_pid_graph(
-                    diagram_id=diagram_id,
-                    seed=seed,
-                    complexity_cfg=c_cfg,
-                    perturbation=p_cfg["name"],
-                    image_width=int(cfg["generation"]["image_width"]),
-                    image_height=int(cfg["generation"]["image_height"]),
-                )
-                with tempfile.TemporaryDirectory() as td:
-                    img_path = Path(td) / f"{diagram_id}.png"
-                    g = render_pid_diagram(g, p_cfg, img_path)
-                    img_b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
-                tasks = generate_tasks_for_graph(g, max_tasks=5)
-                bbox_issues = check_bbox_collisions(g, max_overlap_iou=0.0, min_clearance_px=1.0)
-                conn_issues = check_graph_connectivity(g)
+                with _RUN_LOCK:
+                    g = build_pid_graph(
+                        diagram_id=diagram_id,
+                        seed=seed,
+                        complexity_cfg=c_cfg,
+                        perturbation=p_cfg["name"],
+                        image_width=int(cfg["generation"]["image_width"]),
+                        image_height=int(cfg["generation"]["image_height"]),
+                    )
+                    with tempfile.TemporaryDirectory() as td:
+                        img_path = Path(td) / f"{diagram_id}.png"
+                        g = render_pid_diagram(g, p_cfg, img_path)
+                        img_b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+                    tasks = generate_tasks_for_graph(g, max_tasks=5)
+                    bbox_issues = check_bbox_collisions(g, max_overlap_iou=0.0, min_clearance_px=1.0)
+                    conn_issues = check_graph_connectivity(g)
                 self._send_json(
                     {
                         "diagram_id": diagram_id,
@@ -557,10 +585,27 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
             if parsed.path == "/api/run":
                 from src.cli import cmd_generate
 
+                try:
+                    raw_seed = int(body.get("seed", 42))
+                    raw_num_tasks = int(body.get("num_tasks", 40))
+                except (TypeError, ValueError):
+                    self._send_json(
+                        {"error": "Invalid integer for 'seed' or 'num_tasks'."},
+                        status=HTTPStatus.BAD_REQUEST,
+                    )
+                    return
+
+                seed = max(0, min(2_147_483_647, raw_seed))
+                num_tasks = max(5, min(180, raw_num_tasks))
+                mock = bool(body.get("mock", True))
+                if not mock and os.getenv("VTF_ALLOW_LIVE", "").strip() != "1":
+                    self._send_json(
+                        {"error": "Live VLM evaluation is disabled. Set VTF_ALLOW_LIVE=1 to enable."},
+                        status=HTTPStatus.FORBIDDEN,
+                    )
+                    return
+
                 with _RUN_LOCK:
-                    seed = int(body.get("seed", 42))
-                    num_tasks = int(body.get("num_tasks", 40))
-                    mock = bool(body.get("mock", True))
                     graphs, tasks = cmd_generate(
                         cfg, seed_override=seed, num_tasks_override=num_tasks
                     )
@@ -571,6 +616,10 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
                         output_dir=cfg["paths"]["validation_dir"],
                     )
                     if not report.passed:
+                        # Invalidate stale eval_results.json so dashboard never shows mismatched results
+                        eval_file = Path(cfg["paths"]["eval_results_file"])
+                        if eval_file.exists():
+                            eval_file.unlink()
                         self._send_json(
                             {"error": f"Validation gate failed ({len(report.issues)} issues)."},
                             status=HTTPStatus.BAD_REQUEST,
@@ -590,7 +639,7 @@ def _make_handler(config_path: str) -> type[BaseHTTPRequestHandler]:
                         findings_md_path=cfg["paths"]["findings_report_file"],
                         html_report_path=cfg["paths"]["html_report_file"],
                     )
-                self._send_json({"ok": True, "tasks": len(valid_tasks)})
+                self._send_json({"ok": True, "tasks": len(valid_tasks), "seed": seed})
                 return
 
             self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
